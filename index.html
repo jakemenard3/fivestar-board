@@ -74,6 +74,7 @@ function h(tag, attrs, kids) {
   (Array.isArray(kids) ? kids : (kids == null ? [] : [kids])).forEach(function (c) { if (c == null || c === false) return; e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); });
   return e;
 }
+function day(v) { v = String(v || ''); var y = v.match(/(\d{4})/); return y && +y[1] < 1990 ? '' : v; }
 function usd(n) { n = Number(n) || 0; return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
 function msg(t) { var m = document.getElementById('msg'); m.textContent = t || ''; m.style.display = t ? 'block' : 'none'; }
 function call(fn, args, done) {
@@ -271,9 +272,9 @@ function tabF(j) {
     tile('Estimated net margin', usd(net), (rev ? Math.round(net / rev * 1000) / 10 : 0) + '% against a 30% target', rev && net / rev < 0.3), tile('Subs + crew budget', usd(n('Labor_Only') + n('Sub_Pay')), 'Labor Only + Sub Pay'), tile('Material budget', usd(mat), 'Base, tax and contingency')])]
     .concat(moneyPart(j)).concat([
     h('b', { style: 'color:#1B2F57' }, 'Planned draws (Launchpad)'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, '%'), h('th', {}, 'Amount'), h('th', {}, 'Planned date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, d.Pct), h('td', {}, usd(String(d.Amount).replace(/[^0-9.\-]/g, ''))), h('td', {}, d.Planned_Date)]); }))),
+    h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, '%'), h('th', {}, 'Amount'), h('th', {}, 'Planned date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, d.Pct), h('td', {}, usd(String(d.Amount).replace(/[^0-9.\-]/g, ''))), h('td', {}, day(d.Planned_Date) || 'not set')]); }))),
     h('b', { style: 'color:#1B2F57' }, 'Budget by vendor (Launchpad)'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date'), h('th', {}, 'Insurance')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('td', {}, v.Planned_Pay_Date), insCell(j, v)]); }))),
+    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date'), h('th', {}, 'Insurance')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('td', {}, day(v.Planned_Pay_Date)), insCell(j, v)]); }))),
     h('div', { cls: 'small' }, 'Allocations: project management ' + usd(n('PM_Allocation')) + ' · insurance ' + usd(n('Insurance')) + '. Launchpad read ' + f.Refreshed_At + '.')]);
 }
 var SV = 'Category';
