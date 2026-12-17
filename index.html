@@ -64,7 +64,7 @@ var API = 'https://script.google.com/macros/s/AKfycbwEJttArRMtpSaaLH1-lLiH6eoxSU
 var Q = new URLSearchParams(location.search);
 var OPEN_JOB = Q.get('job') || '';
 var KEY = Q.get('k') || '';
-try { if (KEY) localStorage.setItem('pfKey', KEY); else KEY = localStorage.getItem('pfKey') || ''; } catch (e) {}
+try { if (KEY) { if (localStorage.getItem('pfKey') !== KEY) localStorage.removeItem('pfBoard'); localStorage.setItem('pfKey', KEY); } else KEY = localStorage.getItem('pfKey') || ''; } catch (e) {}
 if (Q.get('k')) { try { history.replaceState(null, '', location.pathname + (OPEN_JOB ? '?job=' + encodeURIComponent(OPEN_JOB) : '')); } catch (e) {} }
 var B = null, J = null, S = { view: 'board', mine: false, focus: '', q: '', sel: '', tab: 'O', ask: null, wk: 0 };
 var EDGE = { 'Not started': '#F07218', 'In progress': '#0891B2', 'Problem': '#D83A34', 'Closed': '#5B6472' };
@@ -77,14 +77,22 @@ function h(tag, attrs, kids) {
 function day(v) { v = String(v || ''); var y = v.match(/(\d{4})/); return y && +y[1] < 1990 ? '' : v; }
 function usd(n) { n = Number(n) || 0; return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
 function msg(t) { var m = document.getElementById('msg'); m.textContent = t || ''; m.style.display = t ? 'block' : 'none'; }
-function call(fn, args, done) {
-  msg('Working...');
+function call(fn, args, done, quiet, fail) {
+  msg(quiet ? '' : 'Working...');
   fetch(API, { method: 'POST', body: JSON.stringify({ k: KEY, fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
-    .then(function (x) { if (x.ok) { msg(''); done(x.data); } else msg(x.error); })
+    .then(function (x) { if (x.ok) { msg(''); done(x.data); } else { if (fail) fail(); msg(x.error); } })
     .catch(function () { msg('Could not reach Project Flow. Check the connection and try again.'); });
 }
-function load() { call('getBoard', [], function (b) { B = b; if (OPEN_JOB && !S.sel) { openJob(OPEN_JOB, 'O'); OPEN_JOB = ''; } else draw(); }); }
+// Speed (Dec 16): show this phone's last copy of the board at once, then swap in the fresh one. Jobs opened this visit reopen at once too.
+var JC = {};
+function load() {
+  if (!B) { try { var c = JSON.parse(localStorage.getItem('pfBoard') || 'null'); if (c && c.me) { B = c; B.stale = true; draw(); } } catch (e) {} }
+  call('getBoard', [], function (b) {
+    B = b; try { localStorage.setItem('pfBoard', JSON.stringify(b)); } catch (e) {}
+    if (OPEN_JOB && !S.sel) { openJob(OPEN_JOB, 'O'); OPEN_JOB = ''; } else draw();
+  }, !!B, function () { B = null; J = null; try { localStorage.removeItem('pfBoard'); } catch (e) {} ['main', 'panel', 'who', 'today'].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ''; }); });
+}
 function stageOf(n) { return B.stages.filter(function (s) { return s.num === n; })[0] || {}; }
 function target(j) { if (j.stage === 5) return { '1': 14, '2': 42, '3': 90 }[j.level] || 14; return parseInt(stageOf(j.stage).target, 10) || 0; }
 function slow(j) { return j.status !== 'Closed' && j.stage < 7 && j.days > target(j); }
@@ -101,7 +109,7 @@ function shown() {
   });
 }
 function draw() {
-  document.getElementById('who').textContent = 'Signed in as ' + B.me.name + ' · Launchpads and Connect ' + B.asOf + (B.sfAsOf ? ' · Salesforce and QuickBooks ' + B.sfAsOf : '');
+  document.getElementById('who').textContent = 'Signed in as ' + B.me.name + ' · Launchpads and Connect ' + B.asOf + (B.sfAsOf ? ' · Salesforce and QuickBooks ' + B.sfAsOf : '') + (B.stale ? ' · Updating...' : '');
   var nav = document.getElementById('nav'); nav.innerHTML = '';
   [['Board', S.view === 'board', function () { S.view = 'board'; }], ['This week', S.view === 'week', function () { S.view = 'week'; }], ['All jobs', !S.mine, function () { S.mine = false; }], ['My jobs', S.mine, function () { S.mine = true; }]].forEach(function (n) {
     nav.appendChild(h('button', { cls: n[1] ? 'on' : '', on: { click: function () { n[2](); draw(); } } }, n[0]));
@@ -170,7 +178,7 @@ function week(list) {
     h('button', { cls: 'btn alt', on: { click: function () { S.wk--; drawMain(); } } }, 'Week earlier'), h('button', { cls: 'btn alt', on: { click: function () { S.wk = 0; drawMain(); } } }, 'This week'), h('button', { cls: 'btn alt', on: { click: function () { S.wk++; drawMain(); } } }, 'Week later')]),
     Object.keys(rows).length ? tb : h('p', {}, 'Nothing is scheduled this week for the jobs showing. Dates are entered on a job, under L.')]);
 }
-function openJob(key, tab) { S.sel = key; S.tab = tab; S.ask = null; call('getJob', [key], function (j) { J = j; draw(); }); }
+function openJob(key, tab) { S.sel = key; S.tab = tab; S.ask = null; if (JC[key]) { J = JC[key]; draw(); } call('getJob', [key], function (j) { JC[key] = j; if (S.sel === key) { J = j; draw(); } }, !!JC[key]); }
 function cur() { return B.jobs.filter(function (j) { return j.key === S.sel; })[0]; }
 function doAct(action, note) {
   call('act', [S.sel, action, note || ''], function (r) {
@@ -221,7 +229,7 @@ function tabO(j) {
   var ticked = {}; J.ticks.forEach(function (t) { if (String(t.Stage_Num) === String(j.stage)) ticked[t.Item] = 1; });
   out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Exit list for ' + st.name)].concat((st.exit || []).map(function (it) {
     var on = it.auto ? !!(j.auto || {})[it.t] : !!ticked[it.t];
-    return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; call('tick', [j.key, j.stage, it.t, !on], function (x) { J = x; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, it.t + (it.auto ? ' · ticks itself from the data' : ''))]);
+    return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; call('tick', [j.key, j.stage, it.t, !on], function (x) { J = x; JC[x.key] = x; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, it.t + (it.auto ? ' · ticks itself from the data' : ''))]);
   }))));
   out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'History')].concat(J.log.length ? J.log.slice().reverse().map(function (l) { return h('div', { cls: 'small' }, l.Timestamp + ' · ' + l.By + ' · ' + l.Action + (l.To_Stage && l.To_Stage !== l.From_Stage ? ' to ' + l.To_Stage : '') + (l.Note ? ' · ' + l.Note : '')); }) : [h('div', { cls: 'small' }, 'No moves logged yet.')])));
   if (j.flags) out.push(h('div', { cls: 'small' }, 'Flag: ' + j.flags));
@@ -288,9 +296,9 @@ function tabS(j) {
     out.push(h('table', {}, [h('tr', {}, ['Vendor', 'Room', 'Item', 'Qty', 'Unit', 'Receive', 'Pay', 'Completion'].map(function (c) { return h('th', {}, c); }))].concat(groups[g].map(function (r) {
       var cell;
       if (r.Done_State) cell = h('td', {}, [h('b', {}, '✓ ' + (r.Done_State === 'Changed' ? 'Done, changed' : 'Done')), ' ' + r.Done_At + ' · ' + r.Done_By + ' ', r.Change_Note ? h('div', { style: 'border-left:3px solid #F07218;padding-left:6px' }, r.Change_Note) : null,
-        h('button', { cls: 'btn alt', on: { click: function () { if (confirm('Reopen this line? It goes back to not complete.')) call('markScope', [r.Line_ID, '', ''], function (x) { J = x; drawPanel(); }); } } }, 'Reopen')]);
-      else cell = h('td', {}, [h('button', { cls: 'btn alt', on: { click: function () { if (confirm('Mark complete: ' + r.Room + ' · ' + r.Item + '? Are you sure?')) call('markScope', [r.Line_ID, 'Done', ''], function (x) { J = x; drawPanel(); }); } } }, 'Done'), ' ',
-        h('button', { cls: 'btn alt', on: { click: function () { var n = prompt('What changed from the scope?'); if (n && n.trim()) call('markScope', [r.Line_ID, 'Changed', n.trim()], function (x) { J = x; drawPanel(); }); } } }, 'Done, with a change')]);
+        h('button', { cls: 'btn alt', on: { click: function () { if (confirm('Reopen this line? It goes back to not complete.')) call('markScope', [r.Line_ID, '', ''], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Reopen')]);
+      else cell = h('td', {}, [h('button', { cls: 'btn alt', on: { click: function () { if (confirm('Mark complete: ' + r.Room + ' · ' + r.Item + '? Are you sure?')) call('markScope', [r.Line_ID, 'Done', ''], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Done'), ' ',
+        h('button', { cls: 'btn alt', on: { click: function () { var n = prompt('What changed from the scope?'); if (n && n.trim()) call('markScope', [r.Line_ID, 'Changed', n.trim()], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Done, with a change')]);
       return h('tr', {}, [h('td', {}, r.Vendor || 'Not assigned'), h('td', {}, [h('b', {}, r.Room)]), h('td', {}, r.Item), h('td', {}, r.Qty), h('td', {}, r.Unit), h('td', {}, usd(String(r.Receive).replace(/[^0-9.\-]/g, ''))), h('td', {}, usd(String(r.Pay).replace(/[^0-9.\-]/g, ''))), cell]);
     }))));
   });
