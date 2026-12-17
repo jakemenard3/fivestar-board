@@ -117,6 +117,7 @@ function draw() {
   var base = B.jobs.filter(function (j) { return !S.mine || mineJob(j); });
   var t = document.getElementById('today'); t.innerHTML = '';
   t.appendChild(h('b', { style: 'color:#1B2F57;letter-spacing:.04em' }, 'TODAY · ' + B.today));
+  if (B.daily && B.daily.url) t.appendChild(h('a', { href: B.daily.url, target: '_blank', style: 'font-weight:bold;color:#F07218;margin:0 6px' }, 'Priority list for ' + B.daily.forDay.replace(/, \d{4}$/, '')));
   [['', 'All jobs'], ['help', 'Needs help'], ['slow', 'Slow'], ['fresh', 'Not started'], ['cash', 'Paid over estimate'], ['late', 'Invoice late']].forEach(function (c) {
     var n = c[0] ? base.filter(FOCUS[c[0]]).length : base.length;
     t.appendChild(h('button', { cls: 'chip' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; draw(); } } }, [h('b', {}, n), c[1]]));
@@ -327,7 +328,15 @@ function tabL(j) {
   }))) : h('p', {}, 'Not on the schedule yet. Crew, sub and material dates are normally set at Team Meet.'), form];
 }
 function tabD(j) {
-  return [h('p', { cls: 'small' }, 'Stage folders and filed documents come with the Complete gate. Required documents by stage:'),
+  var sums = (J.log || []).filter(function (r) { return r.Action === 'complete' && r.Summary; }), links = h('div', { cls: 'row' });
+  if (j.folder) links.appendChild(h('a', { href: 'https://drive.google.com/drive/folders/' + j.folder, target: '_blank' }, 'Job folder in Drive'));
+  else links.appendChild(h('span', { cls: 'small' }, 'No job folder linked yet. Put its Drive folder ID in the Jobs tab (Drive_Folder_ID).'));
+  return [links,
+    h('p', { cls: 'small' }, 'Each stage gets a folder inside the job folder\'s "Project Flow" folder. Completing a stage files a one-page summary there.'),
+    sums.length ? h('table', {}, [h('tr', {}, [h('th', {}, 'Stage completed'), h('th', {}, 'When'), h('th', {}, 'Summary')])].concat(sums.map(function (r) {
+      var ok = /^https:/.test(r.Summary); return h('tr', {}, [h('td', {}, r.From_Stage), h('td', {}, r.Timestamp), h('td', {}, ok ? h('a', { href: r.Summary, target: '_blank' }, 'Open PDF') : r.Summary)]);
+    }))) : null,
+    h('p', { cls: 'small' }, 'Required documents by stage:'),
     h('table', {}, [h('tr', {}, [h('th', {}, 'Stage'), h('th', {}, 'Required documents'), h('th', {}, 'Status')])].concat(B.stages.map(function (s) { return h('tr', {}, [h('td', {}, s.num + ' ' + s.name), h('td', {}, s.docs), h('td', {}, s.num < j.stage ? 'Stage passed' : (s.num === j.stage ? 'In this stage now' : ''))]); })))];
 }
 load();
