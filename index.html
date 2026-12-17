@@ -89,7 +89,7 @@ function target(j) { if (j.stage === 5) return { '1': 14, '2': 42, '3': 90 }[j.l
 function slow(j) { return j.status !== 'Closed' && j.stage < 7 && j.days > target(j); }
 function ownerColor(p) { var o = B.owners.filter(function (o) { var t = (o.Account + ',' + o.Other_Spellings).toLowerCase(); return p && t.indexOf(p.toLowerCase()) > -1; })[0]; return o ? o.Color : '#2E3192'; }
 function mineJob(j) { var n = B.me.connectName.toLowerCase(), first = B.me.name.split(' ')[0]; return j.lead.toLowerCase() === n || (stageOf(j.stage).who || '').indexOf(first) > -1; }
-var FOCUS = { help: function (j) { return j.status === 'Problem'; }, slow: slow, fresh: function (j) { return j.status === 'Not started'; }, cash: function (j) { return j.paid > 0 && j.hasFin && j.paid > j.est; } };
+var FOCUS = { help: function (j) { return j.status === 'Problem'; }, slow: slow, fresh: function (j) { return j.status === 'Not started'; }, cash: function (j) { return j.paid > 0 && j.est > 0 && j.paid > j.est; }, late: function (j) { return j.money && j.money.late > 0 && j.money.owed > 0.5; } };
 function shown() {
   var q = S.q.toLowerCase().split(/\s+/).filter(String);
   return B.jobs.filter(function (j) {
@@ -100,7 +100,7 @@ function shown() {
   });
 }
 function draw() {
-  document.getElementById('who').textContent = 'Signed in as ' + B.me.name + ' · numbers as of ' + B.asOf;
+  document.getElementById('who').textContent = 'Signed in as ' + B.me.name + ' · Launchpads and Connect ' + B.asOf + (B.sfAsOf ? ' · Salesforce and QuickBooks ' + B.sfAsOf : '');
   var nav = document.getElementById('nav'); nav.innerHTML = '';
   [['Board', S.view === 'board', function () { S.view = 'board'; }], ['This week', S.view === 'week', function () { S.view = 'week'; }], ['All jobs', !S.mine, function () { S.mine = false; }], ['My jobs', S.mine, function () { S.mine = true; }]].forEach(function (n) {
     nav.appendChild(h('button', { cls: n[1] ? 'on' : '', on: { click: function () { n[2](); draw(); } } }, n[0]));
@@ -108,7 +108,7 @@ function draw() {
   var base = B.jobs.filter(function (j) { return !S.mine || mineJob(j); });
   var t = document.getElementById('today'); t.innerHTML = '';
   t.appendChild(h('b', { style: 'color:#1B2F57;letter-spacing:.04em' }, 'TODAY · ' + B.today));
-  [['', 'All jobs'], ['help', 'Needs help'], ['slow', 'Slow'], ['fresh', 'Not started'], ['cash', 'Paid over estimate']].forEach(function (c) {
+  [['', 'All jobs'], ['help', 'Needs help'], ['slow', 'Slow'], ['fresh', 'Not started'], ['cash', 'Paid over estimate'], ['late', 'Invoice late']].forEach(function (c) {
     var n = c[0] ? base.filter(FOCUS[c[0]]).length : base.length;
     t.appendChild(h('button', { cls: 'chip' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; draw(); } } }, [h('b', {}, n), c[1]]));
   });
@@ -127,7 +127,8 @@ function box(j) {
       h('span', { cls: 'small' }, [h('b', {}, j.owner || 'Owner name needed'), ' · ' + j.city + ' · Lead ' + (j.lead || 'not set')]),
       h('span', { cls: 'small' }, [h('b', {}, j.status.toUpperCase()), ' · ', j.stage === 7 ? 'day ' + j.days + ' of 60' : (slow(j) ? j.days + ' days' : 'day ' + j.days + ' of ' + target(j)), slow(j) ? h('span', { cls: 'slow' }, ' · SLOW by ' + (j.days - target(j))) : null]),
       h('span', { cls: 'small' }, [h('b', { style: 'color:#1B2F57' }, 'Next: '), j.next || 'not set']),
-      j.hasFin ? h('span', { cls: 'small' }, 'Contract ' + usd(j.revenue) + ' · Subs + crew est. ' + usd(j.est) + ' · Paid out ' + usd(j.paid)) : null
+      j.revenue || j.est || j.paid ? h('span', { cls: 'small' }, 'Contract ' + usd(j.revenue) + ' · ' + (j.estFrom === 'Salesforce' ? 'Est. cost ' : 'Subs + crew est. ') + usd(j.est) + ' · Paid out ' + usd(j.paid)) : null,
+      j.money && j.money.owed > 0.5 ? h('span', { cls: 'small' }, [h('b', { style: j.money.late > 0 ? 'color:#B32A25' : 'color:#1B2F57' }, 'Owed ' + usd(j.money.owed)), j.money.late > 0 ? h('span', { cls: 'red' }, ' · ' + j.money.late + ' days late') : null]) : null
     ])
   ]);
 }
@@ -218,7 +219,7 @@ function tabO(j) {
   if (!can) out.push(h('div', { cls: 'small' }, 'Only Jim and Jake move a box. Anyone can tick the exit list or raise a problem.'));
   var ticked = {}; J.ticks.forEach(function (t) { if (String(t.Stage_Num) === String(j.stage)) ticked[t.Item] = 1; });
   out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Exit list for ' + st.name)].concat((st.exit || []).map(function (it) {
-    var on = it.auto ? (/Salesforce job #/i.test(it.t) && !!j.sf) : !!ticked[it.t];
+    var on = it.auto ? !!(j.auto || {})[it.t] : !!ticked[it.t];
     return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; call('tick', [j.key, j.stage, it.t, !on], function (x) { J = x; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, it.t + (it.auto ? ' · ticks itself from the data' : ''))]);
   }))));
   out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'History')].concat(J.log.length ? J.log.slice().reverse().map(function (l) { return h('div', { cls: 'small' }, l.Timestamp + ' · ' + l.By + ' · ' + l.Action + (l.To_Stage && l.To_Stage !== l.From_Stage ? ' to ' + l.To_Stage : '') + (l.Note ? ' · ' + l.Note : '')); }) : [h('div', { cls: 'small' }, 'No moves logged yet.')])));
@@ -228,20 +229,44 @@ function tabO(j) {
   out.push(links);
   return out;
 }
+function tile(l, v, sub, red) { return h('div', { cls: 'tile', style: red ? 'border-top-color:#D83A34' : '' }, [h('span', { cls: 'small' }, l), h('b', {}, v), h('span', { cls: 'small' }, sub || '')]); }
+function moneyPart(j) {
+  var m = j.money || {}, out = [];
+  out.push(h('b', { style: 'color:#1B2F57' }, 'Money in' + (m.src ? ' · from ' + m.src : '')));
+  if (!m.src) out.push(h('p', { cls: 'small' }, m.shared ? 'This QuickBooks customer is shared by several jobs and the Salesforce job number is not set, so invoices cannot be split to this job.' : 'No Salesforce job number or QuickBooks customer is linked to this box yet.'));
+  else {
+    out.push(h('div', { cls: 'tiles' }, [tile('Contract', usd(m.contract), 'Salesforce, all J-numbers on this box'), tile('Invoiced', usd(m.invoiced), m.src === 'QuickBooks' ? 'QuickBooks invoices since 12/1/2025' : 'Salesforce invoice schedule'),
+      tile('Collected', usd(m.collected), 'Invoiced less what is still open'), tile('Owed', usd(m.owed), m.late > 0 ? 'Oldest is ' + m.late + ' days late' : 'Nothing late', m.late > 0),
+      tile('Left to invoice', usd(m.toInvoice), 'Contract not invoiced yet (Salesforce)')]));
+    if (m.openList) out.push(h('div', { cls: 'small' }, 'Open invoices: ' + m.openList));
+    if (m.shared) out.push(h('div', { cls: 'small' }, 'The QuickBooks customer on this job is shared with other jobs, so these numbers come from Salesforce.'));
+    if (m.hasQB && m.hasSF && Math.abs(m.owed - m.owedSF) > 1) out.push(h('div', { cls: 'red' }, 'Check: Salesforce shows ' + usd(m.owedSF) + ' owed, QuickBooks shows ' + usd(m.owed) + '. A payment may not be recorded in one of them.'));
+    if (m.hasQB && m.hasSF && Math.abs(m.invoiced - m.invoicedSF) > 1) out.push(h('div', { cls: 'small' }, 'Salesforce shows ' + usd(m.invoicedSF) + ' invoiced; QuickBooks shows ' + usd(m.invoiced) + '.'));
+  }
+  if (j.recv) out.push(h('div', { cls: 'small' }, 'Money in logged in Five Star Connect: ' + usd(j.recv) + ' (client payments and store refunds).'));
+  out.push(h('b', { style: 'color:#1B2F57' }, 'Money out' + (m.hasSF ? ' · from Salesforce' : ' · from Connect receipts')));
+  var conn = (j.paidConnect || 0) + (j.matPaid || 0);
+  if (m.hasSF) {
+    out.push(h('div', { cls: 'tiles' }, [tile('Paid out', usd(m.paidOut), 'Subs, crew and material' + (m.lastPay ? ' · last ' + m.lastPay : '')), tile('Subs and crew', usd(m.paidLabor), 'Labor and sub pay'), tile('Material', usd(m.paidMat), 'Material payments'),
+      tile('Still to pay', usd(m.toPay), 'Salesforce estimate not yet paid'), tile('Estimated cost', usd(m.estCost), 'Salesforce estimate')]));
+    if (conn > 0 && Math.abs(conn - m.paidOut) > 1) out.push(h('div', { cls: conn > m.paidOut ? 'red' : 'small' }, 'Check: Five Star Connect receipts show ' + usd(conn) + ' paid out (subs and crew ' + usd(j.paidConnect) + ', material ' + usd(j.matPaid) + ')' + (conn > m.paidOut ? '. Some payments may not be entered in Salesforce yet.' : '.')));
+  } else out.push(h('p', { cls: 'small' }, 'Paid so far in Five Star Connect receipts: subs and crew ' + usd(j.paidConnect) + ', material ' + usd(j.matPaid) + '.'));
+  if (m.sfAsOf) out.push(h('div', { cls: 'small' }, 'Salesforce and QuickBooks numbers as of ' + m.sfAsOf + '. They load each weekday morning.'));
+  return out;
+}
 function tabF(j) {
   var f = J.fin;
-  if (!f || f.Read !== 'OK') return [h('p', {}, j.launchpad ? 'This job has an older-style Launchpad, so its numbers are not read yet.' : 'No Launchpad on this job, so there are no budget numbers.'), h('p', { cls: 'small' }, 'Paid so far in Five Star Connect receipts: subs and crew ' + usd(j.paid) + ', material ' + usd(j.matPaid) + '.')];
+  if (!f || f.Read !== 'OK') return [h('p', { cls: 'small' }, j.launchpad ? 'This job has an older-style Launchpad, so its budget is not read yet.' : 'No Launchpad on this job, so there is no budget by vendor.')].concat(moneyPart(j));
   function n(k) { return parseFloat(String(f[k]).replace(/[^0-9.\-]/g, '')) || 0; }
   var rev = n('Revenue'), total = n('Total_Cost'), net = rev - total, mat = n('Material_Base') + n('Material_Tax') + n('Material_Contingency');
-  function tile(l, v, s, red) { return h('div', { cls: 'tile', style: red ? 'border-top-color:#D83A34' : '' }, [h('span', { cls: 'small' }, l), h('b', {}, v), h('span', { cls: 'small' }, s || '')]); }
-  return [h('div', { cls: 'tiles' }, [tile('Contract', usd(rev), 'Scope + approved change orders'), tile('Estimated total cost', usd(total), 'Material, crew, subs, insurance, PM'),
-    tile('Estimated net margin', usd(net), (rev ? Math.round(net / rev * 1000) / 10 : 0) + '% against a 30% target', rev && net / rev < 0.3), tile('Paid to subs + crew', usd(j.paid), 'of ' + usd(j.est) + ' estimated · from Connect receipts' + (j.untyped ? ' (' + usd(j.untyped) + ' has no cost type)' : '')), tile('Material paid', usd(j.matPaid), 'of ' + usd(mat) + ' estimated'), tile('Money in, from Connect', usd(j.recv), 'client payments and store refunds logged in Connect')]),
-    h('b', { style: 'color:#1B2F57' }, 'Money in · planned draws'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, '%'), h('th', {}, 'Amount'), h('th', {}, 'Planned date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, d.Pct), h('td', {}, usd(d.Amount.replace(/[^0-9.\-]/g, ''))), h('td', {}, d.Planned_Date)]); }))),
-    h('div', { cls: 'small' }, 'Invoices sent and collected (QuickBooks) and payments (Salesforce) are not loaded yet.'),
-    h('b', { style: 'color:#1B2F57' }, 'Money out · budget by vendor'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(v.Budget.replace(/[^0-9.\-]/g, ''))), h('td', {}, v.Planned_Pay_Date)]); }))),
-    h('div', { cls: 'small' }, 'Allocations: project management ' + usd(n('PM_Allocation')) + ' · insurance ' + usd(n('Insurance')) + '. Launchpad read ' + f.Refreshed_At + '.')];
+  return [h('b', { style: 'color:#1B2F57' }, 'Launchpad budget'), h('div', { cls: 'tiles' }, [tile('Launchpad revenue', usd(rev), 'Scope + approved change orders'), tile('Estimated total cost', usd(total), 'Material, crew, subs, insurance, PM'),
+    tile('Estimated net margin', usd(net), (rev ? Math.round(net / rev * 1000) / 10 : 0) + '% against a 30% target', rev && net / rev < 0.3), tile('Subs + crew budget', usd(n('Labor_Only') + n('Sub_Pay')), 'Labor Only + Sub Pay'), tile('Material budget', usd(mat), 'Base, tax and contingency')])]
+    .concat(moneyPart(j)).concat([
+    h('b', { style: 'color:#1B2F57' }, 'Planned draws (Launchpad)'),
+    h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, '%'), h('th', {}, 'Amount'), h('th', {}, 'Planned date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, d.Pct), h('td', {}, usd(String(d.Amount).replace(/[^0-9.\-]/g, ''))), h('td', {}, d.Planned_Date)]); }))),
+    h('b', { style: 'color:#1B2F57' }, 'Budget by vendor (Launchpad)'),
+    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('td', {}, v.Planned_Pay_Date)]); }))),
+    h('div', { cls: 'small' }, 'Allocations: project management ' + usd(n('PM_Allocation')) + ' · insurance ' + usd(n('Insurance')) + '. Launchpad read ' + f.Refreshed_At + '.')]);
 }
 var SV = 'Category';
 function tabS(j) {
