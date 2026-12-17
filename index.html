@@ -230,6 +230,13 @@ function tabO(j) {
   return out;
 }
 function tile(l, v, sub, red) { return h('div', { cls: 'tile', style: red ? 'border-top-color:#D83A34' : '' }, [h('span', { cls: 'small' }, l), h('b', {}, v), h('span', { cls: 'small' }, sub || '')]); }
+function vk(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function insCell(j, v) {
+  var bad = ((j.money || {}).insBad || []).filter(function (b) { return vk(b.vendor) === vk(v.Vendor); })[0];
+  if (bad) return h('td', { cls: 'red' }, bad.why);
+  var i = (J.insurance || []).filter(function (r) { return vk(r.Vendor) === vk(v.Vendor); })[0];
+  return h('td', { cls: 'small' }, i ? 'GL ' + i.GL_Expires + ' · WC ' + i.WC_Expires : '');
+}
 function moneyPart(j) {
   var m = j.money || {}, out = [];
   out.push(h('b', { style: 'color:#1B2F57' }, 'Money in' + (m.src ? ' · from ' + m.src : '')));
@@ -244,6 +251,7 @@ function moneyPart(j) {
     if (m.hasQB && m.hasSF && Math.abs(m.invoiced - m.invoicedSF) > 1) out.push(h('div', { cls: 'small' }, 'Salesforce shows ' + usd(m.invoicedSF) + ' invoiced; QuickBooks shows ' + usd(m.invoiced) + '.'));
   }
   if (j.recv) out.push(h('div', { cls: 'small' }, 'Money in logged in Five Star Connect: ' + usd(j.recv) + ' (client payments and store refunds).'));
+  if ((m.insBad || []).length) out.push(h('div', { cls: 'red' }, 'Insurance: ' + m.insBad.map(function (b) { return b.vendor + ' (' + b.why + ')'; }).join('; ') + '. Check the Vendor Insurance sheet before paying.'));
   out.push(h('b', { style: 'color:#1B2F57' }, 'Money out' + (m.hasSF ? ' · from Salesforce' : ' · from Connect receipts')));
   var conn = (j.paidConnect || 0) + (j.matPaid || 0);
   if (m.hasSF) {
@@ -265,7 +273,7 @@ function tabF(j) {
     h('b', { style: 'color:#1B2F57' }, 'Planned draws (Launchpad)'),
     h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, '%'), h('th', {}, 'Amount'), h('th', {}, 'Planned date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, d.Pct), h('td', {}, usd(String(d.Amount).replace(/[^0-9.\-]/g, ''))), h('td', {}, d.Planned_Date)]); }))),
     h('b', { style: 'color:#1B2F57' }, 'Budget by vendor (Launchpad)'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('td', {}, v.Planned_Pay_Date)]); }))),
+    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date'), h('th', {}, 'Insurance')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('td', {}, v.Planned_Pay_Date), insCell(j, v)]); }))),
     h('div', { cls: 'small' }, 'Allocations: project management ' + usd(n('PM_Allocation')) + ' · insurance ' + usd(n('Insurance')) + '. Launchpad read ' + f.Refreshed_At + '.')]);
 }
 var SV = 'Category';
