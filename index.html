@@ -382,7 +382,7 @@ function tabT(j) {
   var items = (st.exit || []).map(function (it) { return { it: it, on: it.auto ? !!(j.auto || {})[it.t] : !!ticked[it.t] }; }), nOn = items.filter(function (x) { return x.on; }).length;
   out.push(h('div', { cls: 'card' }, [h('h3', {}, ['EXIT LIST · ' + nOn + ' of ' + items.length + ' done']), h('p', { cls: 'help' }, 'What must be finished before this job leaves ' + st.name + '. Tap a line to tick it.')].concat(items.map(function (x) {
     var it = x.it, on = x.on;
-    return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; call('tick', [j.key, j.stage, it.t, !on], function (r) { J = r; JC[r.key] = r; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, [it.t, it.auto ? h('small', { style: 'display:block;color:#3D4654' }, 'Ticks itself from the data') : null])]);
+    return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; if (!confirm((on ? 'Untick: ' : 'Tick: ') + it.t + '? Are you sure?')) return; call('tick', [j.key, j.stage, it.t, !on], function (r) { J = r; JC[r.key] = r; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, [it.t, it.auto ? h('small', { style: 'display:block;color:#3D4654' }, 'Ticks itself from the data') : null])]);
   }))));
   // Scope at a glance
   var rooms = roomGroups(), done = J.scope.filter(function (r) { return r.Done_State; }).length;
