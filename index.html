@@ -96,6 +96,21 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 6px;
 #msg{margin:8px 12px 0;padding:10px;border-radius:6px;background:#fff;border:1px solid var(--line);display:none}
 .week{margin:10px 12px 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
 .wcard{border:1px solid #E3E6EB;border-left:5px solid #9AA3AF;border-radius:4px;padding:4px 6px;margin-bottom:4px;font-size:12px}.wcard.conf{border-left-color:var(--red)}
+.fin{padding-bottom:24px}.fhead{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:10px 12px 0}.fhead small,.fkr small,.fowed small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;padding:10px 12px;align-items:start}
+.fcard{background:#fff;border:1.5px solid #8C95A3;border-top:5px solid var(--navy);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}.fcard.owed{border-top-color:var(--orange)}
+.fch{display:flex;justify-content:space-between;gap:10px}.fch b{display:block;color:var(--navy);font-size:16px;line-height:1.2}.fch span{font-size:12px;color:var(--mute)}
+.fowed{text-align:right;flex:none}.fowed b{font-size:20px;color:#B32A25;white-space:nowrap}
+.fkr{display:flex;flex-wrap:wrap;gap:6px 14px}.fkr b{font-size:14px;white-space:nowrap}
+.fsec{border-top:1px solid #E3E6EB;padding-top:6px}.fsh{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;margin-bottom:2px}
+.fln{display:grid;grid-template-columns:20px 44px minmax(0,1fr) auto;column-gap:6px;align-items:center;font-size:13px;padding:2px 0}.fln .doc{font-size:11px;font-weight:800;color:var(--mute)}.fln .am{text-align:right;font-weight:700;white-space:nowrap}
+.fln .nt{grid-column:3/5;font-size:11.5px;color:var(--mute)}.fln.pd .am{color:#066A80}.fln.ni{color:var(--mute)}
+.fi{display:inline-block;width:16px;height:16px;border-radius:4px;text-align:center;line-height:16px;font-size:12px;font-weight:900}.fi.paid{background:var(--cyan);color:#fff;border-radius:50%}.fi.owed{border:2px solid var(--red)}.fi.ni{border:1.5px dashed #8C95A3}
+.fpay{background:#F7F8FB;border-radius:8px;padding:8px 10px;font-size:13px}.fpt{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--navy);margin-bottom:2px}.fpk{font-size:11.5px;font-weight:800;color:var(--orange);margin-top:6px}
+.fpv{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #E3E6EB}.fpv small{display:block;font-size:11.5px;color:var(--mute)}.fpv>b{white-space:nowrap}
+.fpr{display:flex;justify-content:space-between;gap:8px;padding:1px 0}.fpr b{white-space:nowrap}.fpr.net{border-top:1px solid #C9CED6;margin-top:3px;padding-top:3px;font-weight:800}.fpr.net b{color:#066A80}.fpr.net.neg b{color:#B32A25}.fpr.mut{color:var(--mute)}
+.fsect{padding:6px 12px 0}.fsect h2{margin:8px 0 4px;font-size:15px;color:var(--navy)}.ftw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+.chip.fin{border-color:var(--orange);color:var(--navy)}.chip.fin.on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
 .desk{display:none}
 @media(min-width:801px){.phone{display:none}.desk{display:block}.cols.desk{display:grid}.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 </style>
@@ -173,13 +188,10 @@ function draw() {
   });
   var base = B.jobs.filter(function (j) { return !S.mine || mineJob(j); });
   var t = document.getElementById('today'); t.innerHTML = '';
-  var tools = h('div', { cls: 'tools' }, [h('span', { cls: 'small', style: 'font-weight:700' }, 'Show only:')]);
-  [['help', 'Needs help'], ['late', 'Invoice late']].forEach(function (c) {
-    var n = base.filter(FOCUS[c[0]]).length;
-    tools.appendChild(h('button', { cls: 'chip hot' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; draw(); } } }, [h('b', {}, n), c[1]]));
-  });
-  var extra = ['slow', 'fresh', 'cash'].indexOf(S.focus) > -1;
-  tools.appendChild(h('button', { cls: 'chip' + (extra ? ' on' : ''), on: { click: function () { S.more = !S.more; draw(); } } }, extra ? ({ slow: 'Slow', fresh: 'Not started', cash: 'Paid over est.' }[S.focus] + ' ✕') : 'Filters ▾'));
+  // Jake, Dec 18: the Show only chips are gone; this row now holds the Financials tab (Jim, Joe, Jake) and Find.
+  var tools = h('div', { cls: 'tools' });
+  if (B.me.fin) tools.appendChild(h('button', { cls: 'chip fin' + (S.view === 'fin' ? ' on' : ''), on: { click: function () { S.view = S.view === 'fin' ? 'board' : 'fin'; draw(); } } }, [h('b', {}, '$'), 'Financials']));
+  if (S.view !== 'fin') tools.appendChild(h('button', { cls: 'chip' + (S.more || S.q ? ' on' : ''), on: { click: function () { S.more = !S.more; draw(); } } }, S.q ? 'Find: ' + S.q : 'Find ▾'));
   tools.appendChild(h('button', { cls: 'link', style: 'margin-left:auto;font-size:13px', on: { click: function () { S.key = !S.key; draw(); } } }, S.key ? 'Hide key' : 'Key ?'));
   t.appendChild(tools);
   if (S.key) t.appendChild(h('div', { cls: 'key' }, [
@@ -188,10 +200,8 @@ function draw() {
     h('div', {}, [h('b', {}, 'Day 3 of 14 '), '= days in this stage against its target. SLOW = past the target.']),
     h('div', {}, [h('b', {}, 'Next '), '= the first item on the stage\'s exit list that is not done yet.']),
     h('div', {}, [h('b', {}, 'Tap any box '), 'to open the job. Only Jim and Jake move a job to the next stage.'])]));
-  if (S.more) t.appendChild(h('div', { cls: 'more' }, [['slow', 'Slow'], ['fresh', 'Not started'], ['cash', 'Paid over estimate']].map(function (c) {
-    return h('button', { cls: 'chip' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; S.more = false; draw(); } } }, [h('b', {}, base.filter(FOCUS[c[0]]).length), c[1]]);
-  }).concat([h('input', { type: 'search', placeholder: 'Find: address, owner, town, J-number, lead', value: S.q, on: { input: function (e) { S.q = e.target.value; drawMain(); } } })])));
-  else if (S.q) t.appendChild(h('div', { cls: 'more' }, [h('button', { cls: 'chip on', on: { click: function () { S.q = ''; draw(); } } }, 'Search: ' + S.q + ' ✕')]));
+  if (S.more && S.view !== 'fin') t.appendChild(h('div', { cls: 'more' }, [h('input', { type: 'search', placeholder: 'Find: address, owner, town, J-number, lead', value: S.q, on: { input: function (e) { S.q = e.target.value; drawMain(); } } }),
+    S.q ? h('button', { cls: 'chip', on: { click: function () { S.q = ''; S.more = false; draw(); } } }, 'Clear ✕') : null]));
   drawMain(); drawPanel();
 }
 function box(j) {
@@ -211,6 +221,7 @@ function box(j) {
 function sortJ(a, b) { return (b.status === 'Problem') - (a.status === 'Problem') || b.days - a.days; }
 function drawMain() {
   var m = document.getElementById('main'); m.innerHTML = ''; var list = shown();
+  if (S.view === 'fin') return m.appendChild(finView());
   if (S.view === 'week') return m.appendChild(week(list));
   // Phone: Attention + 7 stage tabs. Desktop: the 7 columns.
   var ph = h('div', { cls: 'phone' }), tabs = h('div', { cls: 'stabs' }), att = list.filter(attention);
@@ -321,7 +332,7 @@ function drawPanel() {
       h('div', {}, [h('b', {}, j.addr), h('span', {}, [(j.owner || 'Owner name needed') + ' · ' + j.city + ' · ', h('span', {}, [h('i', { cls: 'dot', style: 'background:' + ownerColor(j.pays) }), j.pays || 'Owner to confirm']), ' · ' + (j.sf.split(',')[0] || j.key)])])]),
     h('div', { cls: 'tabs' }, tabs.map(function (t) { return h('button', { cls: (S.tab === t[0] ? 'on' : '') + (t[0] === 'P' ? ' later' : ''), on: { click: function () { S.tab = t[0]; S.ask = null; drawPanel(); p.scrollTop = 0; } } }, [t[1], h('small', {}, t[2])]); }))
   ]));
-  var TH = { T: 'Where this job stands, what is next, and the buttons to move it.', S: 'Every scope line by room. Tap a room, then Done as the work is finished.', L: 'Crew, sub and material dates for this job.', F: 'Contract, cost, margin and what is owed. Show for every detail.', P: 'Job photos (coming later).', D: 'The job folder, stage summaries and the documents each stage needs.' };
+  var TH = { T: 'Where this job stands, what is next, and the buttons to move it.', S: 'Every scope line by room. Tap a room, then Done as the work is finished.', L: 'Crew, sub and material dates for this job.', F: 'Money in and money out for this job: invoices, checks, who still gets paid, cash left and margin.', P: 'Job photos (coming later).', D: 'The job folder, stage summaries and the documents each stage needs.' };
   p.appendChild(h('p', { cls: 'help', style: 'padding:8px 12px 0' }, TH[S.tab]));
   p.appendChild(h('div', { cls: 'pad' }, { T: tabT, F: tabF, S: tabS, L: tabL, P: tabP, D: tabD }[S.tab](j)));
 }
@@ -425,7 +436,118 @@ function moneyPart(j) {
   if (m.sfAsOf) out.push(h('div', { cls: 'small' }, 'Salesforce and QuickBooks numbers as of ' + m.sfAsOf + '. They load each weekday morning.'));
   return out;
 }
+// ===== Financials (A/R + A/P), Dec 18 2026. Tab for Jim, Joe and Jake (server checks Users!Financials); job F tab uses finCard for one job.
+var FIN = null;
+function usd2(n) { n = Number(n) || 0; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function pct(v) { return v == null ? '-' : (Math.round(v * 1000) / 10).toFixed(1) + '%'; }
+function mTone(v) { return v == null ? '#5B6472' : (v >= 0.3 ? '#066A80' : (v >= 0.2 ? '#B45309' : '#B32A25')); }
+function md(iso) { if (!iso) return ''; var p = String(iso).slice(0, 10).split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) : iso; }
+function cname(c) { return c === 'Servpro' ? 'Servpro LaGrange Park / North Riverside' : c; }
+function finIcon(st) {
+  if (st === 'Paid') return h('span', { cls: 'fi paid', title: 'Paid' }, '✓');
+  if (st === 'Not yet invoiced') return h('span', { cls: 'fi ni', title: 'Not invoiced yet' }, '');
+  return h('span', { cls: 'fi owed', title: st }, '');
+}
+/** One card: every Salesforce job in js (an original and its supplements), their invoice lines, who still gets paid and the cash left. */
+function finCard(js, lines) {
+  js = js.slice().sort(function (a, b) { return (/sup/i.test(a.addr) ? 1 : 0) - (/sup/i.test(b.addr) ? 1 : 0) || a.job.localeCompare(b.job); });
+  var T = { revenue: 0, collected: 0, owed: 0, toInvoice: 0, paidOut: 0, leftCrew: 0, leftMat: 0, leftRes: 0, mr: 0, mb: 0, mp: 0 };
+  js.forEach(function (j) { ['revenue', 'collected', 'owed', 'toInvoice', 'paidOut', 'leftCrew', 'leftMat', 'leftRes'].forEach(function (k) { T[k] += j[k]; }); if (j.est != null) { T.mr += j.revenue; T.mb += j.budget; T.mp += j.paidOut + j.leftCrew + j.leftMat + j.leftRes; } });
+  var est = T.mr > 0 ? (T.mr - T.mb) / T.mr : null, proj = T.mr > 0 ? (T.mr - T.mp) / T.mr : null, main = js[0];
+  var c = h('div', { cls: 'fcard' + (T.owed > 0.005 ? ' owed' : '') });
+  c.appendChild(h('div', { cls: 'fch' }, [h('div', {}, [h('b', {}, main.addr + (main.city ? ', ' + main.city : '')), h('span', {}, js.map(function (j) { return j.job; }).join(' + ') + ' · ' + main.status)]),
+    h('div', { cls: 'fowed' }, [h('small', {}, 'OWED TO US'), h('b', { style: T.owed > 0.005 ? '' : 'color:#066A80' }, usd2(T.owed))])]));
+  c.appendChild(h('div', { cls: 'fkr' }, [['TOTAL REVENUE', usd2(T.revenue)], ['COLLECTED', usd2(T.collected)], ['TO INVOICE', usd2(T.toInvoice)]].map(function (k) { return h('div', {}, [h('small', {}, k[0]), h('b', {}, k[1])]); })
+    .concat([h('div', { style: 'margin-left:auto;text-align:right' }, [h('small', {}, 'MARGIN EST / PROJ'), h('b', { style: 'color:' + mTone(proj) }, est == null ? 'No budget' : pct(est) + ' / ' + pct(proj))])])));
+  c.appendChild(h('div', { cls: 'bar8' }, h('i', { style: 'width:' + (T.revenue > 0 ? Math.min(100, T.collected / T.revenue * 100) : 0) + '%' })));
+  js.forEach(function (j) {
+    var ls = lines.filter(function (l) { return l.job === j.job; }).sort(function (a, b) { return String(a.invDate || a.planned || '9').localeCompare(String(b.invDate || b.planned || '9')) || a.sched.localeCompare(b.sched); });
+    var sec = h('div', { cls: 'fsec' }, [h('div', { cls: 'fsh' }, [h('span', {}, (ls[0] ? ls[0].section : (/sup/i.test(j.addr) ? 'Supplement' : 'Original scope')) + (js.length > 1 ? ' · ' + j.job : '')), h('span', {}, usd2(j.revenue))])]);
+    if (!ls.length) sec.appendChild(h('div', { cls: 'small' }, 'No invoice schedule in Salesforce.'));
+    ls.forEach(function (l) {
+      var nt = l.status === 'Paid' ? (l.check ? 'Check ' + l.check + (l.checkDate ? ' · ' + md(l.checkDate) : '') : 'Paid' + (l.note ? ' · ' + l.note : ''))
+        : l.status === 'Owed' ? 'Sent ' + md(l.invDate) + (l.days != null ? ' · ' + l.days + ' days' : '') + (l.open < l.amount - 0.01 ? ' · ' + usd2(l.open) + ' left' : '')
+        : l.status === 'Not yet invoiced' ? 'Not invoiced yet' + (l.planned ? ' · planned ' + md(l.planned) : '') : l.status;
+      sec.appendChild(h('div', { cls: 'fln ' + (l.status === 'Paid' ? 'pd' : l.status === 'Not yet invoiced' ? 'ni' : 'op') }, [finIcon(l.status), h('span', { cls: 'doc' }, l.doc || '-'), h('span', {}, l.sched),
+        h('span', { cls: 'am' }, usd2(l.amount)), h('span', { cls: 'nt' + (l.days > 45 ? ' red' : '') }, nt)]));
+    });
+    c.appendChild(sec);
+  });
+  // Who still gets paid (A/P): every vendor line with money left, biggest first.
+  var pay = []; js.forEach(function (j) { j.pay.forEach(function (p) { if (p.left > 0.005 || p.over > 0.005) pay.push(p); }); });
+  pay.sort(function (a, b) { return b.left - a.left; });
+  var cin = T.owed + T.toInvoice, net = cin - T.leftCrew - T.leftMat;
+  var box = h('div', { cls: 'fpay' }, [h('div', { cls: 'fpt' }, 'WHO STILL GETS PAID')]);
+  if (!pay.length) box.appendChild(h('div', { cls: 'small' }, T.paidOut || T.mb ? 'Nobody: every Salesforce cost line is paid.' : 'No cost budget in Salesforce for this job.'));
+  ['Crew / subs', 'Material', 'Reserve'].forEach(function (k) {
+    var ps = pay.filter(function (p) { return p.kind === k; }); if (!ps.length) return;
+    box.appendChild(h('div', { cls: 'fpk' }, k === 'Reserve' ? 'Unassigned reserve (Misc, Contingency, Owner Refund)' : k));
+    ps.forEach(function (p) {
+      box.appendChild(h('div', { cls: 'fpv' }, [h('div', {}, [h('b', {}, p.vendor), h('small', {}, (p.type ? p.type + ' · ' : '') + p.po + ' · budget ' + usd2(p.budget) + ' · paid ' + usd2(p.paid) + (p.lastPaid ? ' (last ' + md(p.lastPaid) + ')' : ''))]),
+        p.over > 0.005 ? h('b', { cls: 'red' }, 'Over by ' + usd2(p.over)) : h('b', {}, usd2(p.left))]));
+    });
+  });
+  box.appendChild(h('div', { cls: 'fpt', style: 'margin-top:8px' }, 'REMAINING CASH FLOW'));
+  function pr(a, b, cls) { return h('div', { cls: 'fpr ' + (cls || '') }, [h('span', {}, a), h('b', {}, b)]); }
+  box.appendChild(pr('Still coming in (owed + to invoice)', usd2(cin)));
+  box.appendChild(pr('Left to pay crew / subs', usd2(-T.leftCrew)));
+  box.appendChild(pr('Left to pay material', usd2(-T.leftMat)));
+  box.appendChild(pr('Net cash still to come', usd2(net), 'net' + (net < 0 ? ' neg' : '')));
+  if (T.leftRes > 0.005) box.appendChild(pr('Net if the reserve is spent too', usd2(net - T.leftRes), 'net' + (net - T.leftRes < 0 ? ' neg' : '')));
+  box.appendChild(pr('Paid out to date', usd2(T.paidOut), 'mut'));
+  c.appendChild(box);
+  return c;
+}
+function finTable(head, rows) {
+  return h('div', { cls: 'ftw' }, h('table', {}, [h('tr', {}, head.map(function (x) { return h('th', {}, x); }))].concat(rows.map(function (r) { return h('tr', {}, r.map(function (x, i) { return h('td', { style: typeof x === 'string' && /^-?\$/.test(x) ? 'text-align:right;white-space:nowrap' : '' }, x); })); }))));
+}
+function finView() {
+  var m = h('div', { cls: 'fin' });
+  if (!FIN) { m.appendChild(h('p', { cls: 'small', style: 'padding:12px' }, 'Loading the financials...')); call('getFin', [], function (d) { FIN = d; drawMain(); }, true, function () { S.view = 'board'; drawMain(); }); return m; }
+  var cls = FIN.clients; if (!S.fc || !cls.some(function (c) { return c.client === S.fc; })) S.fc = (cls.filter(function (c) { return c.client === 'Servpro'; })[0] || cls[0] || {}).client;
+  var t = cls.filter(function (c) { return c.client === S.fc; })[0];
+  var sel = h('select', { on: { change: function (e) { S.fc = e.target.value; drawMain(); } } }, cls.map(function (c) { var o = h('option', { value: c.client }, cname(c.client) + ' · ' + c.jobs + ' open · ' + usd(c.owed) + ' owed'); if (c.client === S.fc) o.selected = true; return o; }));
+  var show = h('select', { on: { change: function (e) { S.fall = e.target.value === 'all'; drawMain(); } } }, [h('option', { value: 'owed' }, 'Jobs with money owed or to invoice'), h('option', { value: 'all' }, 'All open jobs')]);
+  show.value = S.fall ? 'all' : 'owed';
+  m.appendChild(h('div', { cls: 'fhead' }, [h('div', { style: 'flex:2 1 260px' }, [h('small', {}, 'CLIENT'), sel]), h('div', { style: 'flex:1 1 200px' }, [h('small', {}, 'SHOW'), show]),
+    h('button', { cls: 'btn alt sm', on: { click: function () { FIN = null; drawMain(); } } }, 'Reload')]));
+  m.appendChild(h('p', { cls: 'help', style: 'padding:0 12px' }, 'Money in (A/R) and money out (A/P) for every open Salesforce job of this client. QuickBooks and Salesforce as of ' + (FIN.asOf || 'the last morning load') + '; they load each weekday morning.'));
+  if (!t) return m;
+  m.appendChild(h('div', { cls: 'tiles', style: 'padding:0 12px' }, [tile('Total revenue', usd(t.revenue), 'Received + to be received'), tile('Owed to us', usd(t.owed), 'Collected ' + usd(t.collected), t.owed > 0),
+    tile('Still to invoice', usd(t.toInvoice), 'On the schedule, not sent'), tile('Left to pay crew / subs', usd(t.leftCrew), t.leftRes ? '+ ' + usd(t.leftRes) + ' unassigned reserve' : ''),
+    tile('Left to pay material', usd(t.leftMat), 'Paid out so far ' + usd(t.paidOut)), tile('Margin est / proj', pct(t.est) + ' / ' + pct(t.proj), 'Target 30% · jobs with a budget', t.proj != null && t.proj < 0.3)]));
+  var js = FIN.jobs.filter(function (j) { return j.client === S.fc; }), g = {};
+  js.forEach(function (j) { (g[j.card] = g[j.card] || []).push(j); });
+  var cards = Object.keys(g).map(function (k) { var a = g[k]; return { js: a, owed: a.reduce(function (s, j) { return s + j.owed; }, 0), ti: a.reduce(function (s, j) { return s + j.toInvoice; }, 0) }; });
+  if (!S.fall) cards = cards.filter(function (c) { return c.owed > 0.005 || c.ti > 0.005; });
+  cards.sort(function (a, b) { return (b.owed + b.ti) - (a.owed + a.ti); });
+  m.appendChild(h('div', { cls: 'fgrid' }, cards.length ? cards.map(function (c) { return finCard(c.js, FIN.lines); }) : [h('p', { cls: 'small' }, 'Nothing owed or left to invoice. Pick "All open jobs" to see every job.')]));
+  var ck = FIN.checks.filter(function (c) { return c.client === S.fc; });
+  m.appendChild(h('div', { cls: 'fsect' }, [h('h2', {}, 'Checks received'), ck.length ? finTable(['Check', 'Date', 'Check total', 'Applied here', 'Jobs paid', 'Split?'], ck.map(function (c) {
+    return [c.check, md(c.date) || '-', c.total == null ? '-' : usd2(c.total), usd2(c.applied), c.jobs.map(function (x) { return x.addr + ' (' + usd2(x.amount) + ')'; }).join('; '), c.split ? h('b', { cls: 'red' }, 'Yes, ' + c.split) : 'No'];
+  })) : h('p', { cls: 'small' }, 'No paid invoices with a check number on this client\'s open jobs.')]));
+  var is = FIN.issues.filter(function (i) { return i.client === S.fc; });
+  m.appendChild(h('div', { cls: 'fsect' }, [h('h2', {}, 'Issues to fix'), h('p', { cls: 'help' }, 'Where QuickBooks and Salesforce disagree. Read only: nothing here changes either system.'),
+    is.length ? finTable(['Issue', 'Invoice / job', 'Amount', 'Date'], is.map(function (i) { return [i.issue, i.ref, usd2(i.amount), md(i.date) || '-']; })) : h('p', { cls: 'small' }, 'No mismatches for this client.')]));
+  m.appendChild(fold('fhow', 'HOW THESE NUMBERS ARE WORKED OUT', [h('p', { cls: 'small' }, 'Total revenue = every line on the Salesforce invoice schedule, paid, owed or not invoiced yet. Owed = the QuickBooks open balance of each invoice, matched by the QB invoice number on the Salesforce line; an invoice sent and no longer open in QuickBooks counts as paid. Check numbers come from Salesforce, check dates and totals from QuickBooks payments; a check is split when it paid more than one job or its total is larger than this job\'s share.'),
+    h('p', { cls: 'small' }, 'Who still gets paid = each Salesforce sub, crew and material line: budget less what is paid (an over-budget line shows how far over). Reserve = Misc, Contingency and Owner Refund lines. Margin est = (revenue - cost budget) / revenue; proj = (revenue - paid out - left to pay) / revenue. Target 30%.')], false));
+  return m;
+}
 function tabF(j) {
+  // Jake, Dec 18: F is the A/R + A/P report for this job only; the Launchpad plan stays below it.
+  var A = J.ar, out = [];
+  if (!('ar' in J)) return tabFOld(j); // server older than v14
+  if (A && A.jobs.length) {
+    out.push(finCard(A.jobs, A.lines));
+    if (A.checks.length) out.push(fold('fck', 'CHECKS ON THIS JOB', [finTable(['Check', 'Date', 'Total', 'Split?'], A.checks.map(function (c) { return [c.check, md(c.date) || '-', c.total == null ? '-' : usd2(c.total), c.split ? h('b', { cls: 'red' }, 'Yes, ' + c.split) : 'No']; }))], false));
+    out.push(h('div', { cls: 'small' }, 'Salesforce and QuickBooks as of ' + (A.asOf || 'the last morning load') + '.'));
+    out.push(fold('flp', 'LAUNCHPAD PLAN AND CHECKS', tabFOld(j), false));
+    return out;
+  }
+  out.push(h('p', { cls: 'small' }, j.sf ? 'This job\'s Salesforce numbers are not in the morning load yet.' : 'No Salesforce job number on this box, so there is no A/R and A/P report. Showing the Launchpad and Connect numbers.'));
+  return out.concat(tabFOld(j));
+}
+function tabFOld(j) {
   var f = J.fin, m = j.money || {}, ok = f && f.Read === 'OK';
   function n(k) { return ok ? parseFloat(String(f[k]).replace(/[^0-9.\-]/g, '')) || 0 : 0; }
   // Jake, Dec 17: the Launchpad contract wins; Salesforce when there is no Launchpad.
