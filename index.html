@@ -133,7 +133,7 @@ function call(fn, args, done, quiet, fail) {
   fetch(API, { method: 'POST', body: JSON.stringify({ k: KEY, fn: fn, args: args || [] }) })
     .then(function (r) { return r.json(); })
     .then(function (x) { if (x.ok) { msg(''); done(x.data); } else { if (fail) fail(); msg(x.error); } })
-    .catch(function () { msg('Could not reach Project Flow. Check the connection and try again.'); });
+    .catch(function () { if (fail) fail(); msg('Could not reach Project Flow. Check the connection and try again.'); });
 }
 // Speed (Dec 16): show this phone's last copy of the board at once, then swap in the fresh one. Jobs opened this visit reopen at once too.
 var JC = {};
@@ -286,11 +286,30 @@ function week(list) {
 }
 function openJob(key, tab) { if (S.sel !== key) { S.room = ''; S.addDate = false; } S.sel = key; S.tab = tab; S.ask = null; if (JC[key]) { J = JC[key]; draw(); } call('getJob', [key], function (j) { JC[key] = j; if (S.sel === key) { J = j; draw(); } }, !!JC[key]); }
 function cur() { return B.jobs.filter(function (j) { return j.key === S.sel; })[0]; }
+// Speed (Dec 18): the box moves on the page at once; the server saves in the background (about 5-10 s).
+function openItems(j) {
+  var st = stageOf(j.stage), ticked = {};
+  ((J && J.ticks) || []).forEach(function (t) { if (String(t.Stage_Num) === String(j.stage)) ticked[t.Item] = 1; });
+  return (st.exit || []).filter(function (it) { return !(it.auto ? !!(j.auto || {})[it.t] : ticked[it.t]); }).map(function (it) { return it.t; });
+}
 function doAct(action, note) {
-  call('act', [S.sel, action, note || ''], function (r) {
-    if (r && r.needNote) { S.ask = { action: action, open: r.open, note: true }; drawPanel(); return; }
-    B = r; S.ask = null; openJob(S.sel, 'T');
-  });
+  var j = cur(), key = S.sel; note = note || '';
+  if (action === 'complete' && !note) { var open = openItems(j); if (open.length) { S.ask = { action: action, open: open, note: true }; drawPanel(); return; } }
+  var was = JSON.stringify(j);
+  if (action === 'start') j.status = 'In progress';
+  else if (action === 'problem') { j.status = 'Problem'; j.problem = note; }
+  else if (action === 'solved') { j.status = 'In progress'; j.problem = ''; }
+  else if (action === 'complete') { j.stage++; j.status = j.stage === 7 ? 'Closed' : 'Not started'; j.days = 0; j.next = 'Saving...'; }
+  else if (action === 'bounce') { j.stage--; j.status = 'Not started'; j.days = 0; j.next = 'Saving...'; }
+  S.ask = null; S.saving = (S.saving || 0) + 1; draw();
+  call('act', [key, action, note], function (r) {
+    S.saving--;
+    if (r && r.needNote) { var k = B.jobs.filter(function (x) { return x.key === key; })[0]; if (k) Object.assign(k, JSON.parse(was)); S.ask = { action: action, open: r.open, note: true }; draw(); return; }
+    B = r; try { localStorage.setItem('pfBoard', JSON.stringify(r)); } catch (e) {}
+    delete JC[key]; if (S.sel === key) openJob(key, S.tab); else draw();
+    msg('');
+  }, true, function () { S.saving--; var k = B.jobs.filter(function (x) { return x.key === key; })[0]; if (k) Object.assign(k, JSON.parse(was)); draw(); });
+  msg('Shown on this screen now. Saving in the background, keep working.');
 }
 function drawPanel() {
   var p = document.getElementById('panel'), j = S.sel && cur();
