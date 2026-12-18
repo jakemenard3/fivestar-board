@@ -8,58 +8,106 @@
 <style>
 :root{--navy:#1B2F57;--orange:#F07218;--cyan:#0891B2;--red:#D83A34;--slate:#5B6472;--line:#D5D9E0;--ink:#1C2430;--mute:#3D4654;--bg:#EEF1F6}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{background:var(--navy);border-bottom:5px solid var(--orange);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-header h1{margin:0;color:#fff;font-size:20px;letter-spacing:.06em}
-header small{color:#C9D6EA;display:block;font-size:12px}
-.nav{display:flex;flex-wrap:wrap;gap:6px}
-.nav button{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #C9D6EA;background:transparent;color:#fff;font-weight:700}
-.nav button.on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
-.bar{margin:10px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #B9C0CA;background:#fff;color:var(--ink);font-weight:700;display:inline-flex;gap:8px;align-items:center}
-.chip b{font-size:17px;color:var(--navy)}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip.on b{color:#fff}
-input[type=search],input[type=text],input[type=date],input[type=number],select,textarea{min-height:40px;padding:6px 10px;border:1px solid #9AA3AF;border-radius:6px;color:var(--ink);background:#fff}
-.cols{margin:0 12px 16px;display:grid;grid-template-columns:repeat(7,minmax(190px,1fr));gap:10px;overflow-x:auto}
+a{color:var(--cyan);font-weight:700}
+header{background:var(--navy);border-bottom:4px solid var(--orange);padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+header h1{margin:0;color:#fff;font-size:17px;letter-spacing:.06em;flex:1}
+header small{color:#C9D6EA;font-size:11px;text-align:right;line-height:1.2}
+.seg{display:flex;border:1px solid #C9D6EA;border-radius:6px;overflow:hidden}
+.seg button{min-height:34px;padding:0 10px;border:none;background:transparent;color:#fff;font-weight:700;font-size:13px}
+.seg button.on{background:var(--orange);color:var(--navy)}
+.tools{display:flex;gap:6px;align-items:center;padding:8px 12px 0;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 10px;border-radius:19px;border:1px solid #B9C0CA;background:#fff;color:var(--ink);font-weight:700;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.chip b{font-size:15px;color:var(--navy)}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip.on b{color:#fff}
+.chip.hot b{color:#B32A25}.chip.on.hot b{color:#fff}
+.more{display:flex;gap:6px;flex-wrap:wrap;padding:6px 12px 0}
+input[type=search],input[type=text],input[type=date],input[type=number],select,textarea{min-height:40px;padding:6px 10px;border:1px solid #9AA3AF;border-radius:6px;color:var(--ink);background:#fff;width:100%}
+.stabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px 2px}
+.stab{min-width:0;min-height:52px;padding:4px 2px;border-radius:8px;border:1.5px solid #8C95A3;box-shadow:0 1px 2px rgba(27,47,87,.15);background:#fff;color:var(--navy);font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.stab small{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap}
+.stab small{font-weight:600;font-size:11px;color:var(--mute)}
+.stab.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -4px 0 var(--orange)}.stab.on small{color:#C9D6EA}
+.stab.att{border-color:var(--red);color:#B32A25}.stab.att.on{background:#B32A25;color:#fff;box-shadow:inset 0 -4px 0 var(--navy)}
+.stagehead{padding:8px 12px 0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.stagehead b{color:var(--navy);font-size:15px}.stagehead span{font-size:12px;color:var(--mute)}
+.list{padding:8px 12px 24px;display:flex;flex-direction:column;gap:8px}
+.grp{font-size:12px;font-weight:800;letter-spacing:.05em;color:#B32A25;margin-top:6px}
+.cols{margin:10px 12px 16px;display:grid;grid-template-columns:repeat(7,minmax(190px,1fr));gap:10px;overflow-x:auto}
 .col{background:#F7F8FB;border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .col h2{margin:0;font-size:13px;color:var(--navy);line-height:1.25}.col .sub{font-size:11px;color:var(--mute)}
 .colhead{border-bottom:2px solid var(--navy);padding-bottom:6px;display:flex;gap:8px}
 .num{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.box{display:flex;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-align:left;padding:0;width:100%;color:var(--ink)}
+.box{display:flex;background:#fff;border:1.5px solid #8C95A3;box-shadow:0 1px 3px rgba(27,47,87,.18);border-radius:8px;overflow:hidden;text-align:left;padding:0;width:100%;color:var(--ink)}
 .box.prob{border:2px solid var(--red)}
-.edge{flex:none;width:6px}.body{flex:1;min-width:0;padding:6px 8px;display:flex;flex-direction:column;gap:3px;border-top:4px solid var(--slate)}
-.pays{font-size:10px;font-weight:800;letter-spacing:.04em;display:flex;justify-content:space-between;gap:6px}
-.addr{font-size:14px;font-weight:800;color:var(--navy);line-height:1.2}
-.small{font-size:11.5px;color:var(--mute);line-height:1.35}.small b{color:var(--ink)}
+.edge{flex:none;width:7px}.body{flex:1;min-width:0;padding:7px 10px 8px;display:flex;flex-direction:column;gap:2px;border-top:3px solid var(--slate)}
+.pays{font-size:10.5px;font-weight:800;letter-spacing:.04em;display:flex;justify-content:space-between;gap:6px}
+.addr{font-size:16px;font-weight:800;color:var(--navy);line-height:1.2}
+.st{font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.nx{font-size:13px;color:var(--mute);line-height:1.3}
+.small{font-size:12px;color:var(--mute);line-height:1.35}.small b{color:var(--ink)}
 .slow,.red{color:#B32A25;font-weight:800}
-#panel{position:fixed;inset:0;background:#fff;overflow:auto;display:none;z-index:5}
-#panel .top{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--navy);padding:10px 12px;display:flex;flex-direction:column;gap:8px;z-index:1}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700}
-.tabs button.on{background:var(--navy);color:#fff;box-shadow:inset 0 -4px 0 var(--orange)}
-.pad{padding:12px;display:flex;flex-direction:column;gap:12px}
-.btn{min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700}
+.help{font-size:12.5px;color:#3D4654;line-height:1.35;margin:2px 0 0}
+.key{margin:6px 12px 0;background:#fff;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#3D4654;display:flex;flex-direction:column;gap:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.chev{color:#8C95A3;font-weight:800;font-size:18px;align-self:center;padding:0 10px 0 2px}
+#panel{position:fixed;inset:0;background:var(--bg);overflow:auto;display:none;z-index:5}
+#panel .top{position:sticky;top:0;background:#fff;border-bottom:3px solid var(--navy);padding:8px 12px 0;padding-top:max(8px,env(safe-area-inset-top));z-index:1}
+.jt{display:flex;gap:10px;align-items:center}
+.back{flex:none;width:40px;height:40px;border-radius:8px;border:1px solid #9AA3AF;background:#fff;color:var(--navy);font-size:22px;font-weight:800;line-height:1}
+.jt b{display:block;font-size:17px;color:var(--navy);line-height:1.2}.jt span{font-size:12px;color:var(--mute)}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:6px}
+.tabs button{min-width:0;min-height:46px;padding:2px 0;border:none;background:none;color:var(--mute);font-weight:800;font-size:17px;line-height:1.1;border-bottom:4px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tabs button small{font-size:11px;font-weight:700}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--orange)}
+.tabs button.later{color:#9AA3AF}
+.pad{padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#F7F8FB;border:none;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.card.edgecard{background:#fff;border-left:7px solid var(--slate)}
+.card h3{margin:0;font-size:13px;letter-spacing:.05em;color:var(--navy);display:flex;justify-content:space-between;align-items:baseline}
+.card h3 a,.card h3 button{font-size:13px;letter-spacing:0}
+.link{background:none;border:none;color:var(--cyan);font-weight:800;padding:0}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;font-weight:700}
 .btn.alt{background:#fff;color:var(--ink);border:1px solid #9AA3AF}.btn.warn{background:#fff;color:#B32A25;border-color:var(--red)}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:13px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #E3E6EB;font-size:13px;vertical-align:top}th{border-bottom:2px solid var(--navy);font-size:12px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.tile{border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:10px}.tile b{display:block;font-size:19px;color:var(--navy)}
-.ask{border:2px solid var(--navy);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.tick{display:flex;gap:8px;align-items:flex-start;text-align:left;border:none;border-bottom:1px solid #E3E6EB;background:none;padding:8px 4px;width:100%;color:var(--ink)}
-.cb{flex:none;width:18px;height:18px;border:1.5px solid var(--navy);border-radius:3px;color:#fff;font-weight:800;text-align:center;line-height:16px}
+.row .btn{flex:1 1 auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid #E3E6EB;font-size:13px;vertical-align:top}th{border-bottom:2px solid var(--navy);font-size:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:#F7F8FB;border:none;border-top:4px solid var(--navy);border-radius:6px;padding:8px 10px}.tile b{display:block;font-size:19px;color:var(--navy)}
+.ask{border:2px solid var(--navy);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.tick{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid #8C95A3;border-radius:8px;background:#fff;padding:10px;margin-top:6px;width:100%;color:var(--ink);font-size:14px}
+
+.cb{flex:none;width:20px;height:20px;border:1.5px solid var(--navy);border-radius:4px;color:#fff;font-weight:800;text-align:center;line-height:18px}
 .cb.on{background:var(--navy)}
-#msg{margin:10px 12px;padding:10px;border-radius:6px;background:#fff;border:1px solid var(--line);display:none}
-.week{margin:0 12px 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
-.card{border:1px solid #E3E6EB;border-left:5px solid #9AA3AF;border-radius:4px;padding:4px 6px;margin-bottom:4px;font-size:12px}.card.conf{border-left-color:var(--red)}
-@media(max-width:800px){.cols{grid-template-columns:1fr;overflow:visible}.col.empty{display:none}}
+.rm{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 12px;background:#fff;border:1.5px solid #8C95A3;box-shadow:0 1px 2px rgba(27,47,87,.15);border-radius:8px;color:var(--navy);font-weight:800;text-align:left}
+.rm .cnt{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+.rm.done{border-left:6px solid var(--cyan)}.rm.open{border-left:6px solid var(--orange)}
+.bar8{height:6px;border-radius:3px;background:#E3E6EB;overflow:hidden}.bar8 i{display:block;height:100%;background:var(--cyan)}
+.ln{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid #E3E6EB}
+.ln:last-child{border-bottom:none}
+.ln .t{flex:1;min-width:0;font-size:14px;line-height:1.3}.ln .t small{display:block;color:var(--mute);font-size:12px}
+.ln .b{flex:none;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.ok{color:#066A80;font-weight:800}
+.sched{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #E3E6EB}.sched:last-child{border-bottom:none}
+.sched .d{flex:none;width:58px;font-weight:800;color:var(--navy);font-size:13px}
+.dash{border:2px dashed #9AA3AF;border-radius:8px;padding:12px;color:var(--mute);font-size:13px}
+#msg{margin:8px 12px 0;padding:10px;border-radius:6px;background:#fff;border:1px solid var(--line);display:none}
+.week{margin:10px 12px 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+.wcard{border:1px solid #E3E6EB;border-left:5px solid #9AA3AF;border-radius:4px;padding:4px 6px;margin-bottom:4px;font-size:12px}.wcard.conf{border-left-color:var(--red)}
+.desk{display:none}
+@media(min-width:801px){.phone{display:none}.desk{display:block}.cols.desk{display:grid}.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>PROJECT FLOW</h1><small id="who">Loading</small></div>
-  <div class="nav" id="nav"></div>
+  <h1>PROJECT FLOW</h1>
+  <small id="who"></small>
+  <div class="seg" id="nav"></div>
 </header>
 <div id="msg"></div>
-<div class="bar" id="today"></div>
+<div id="today"></div>
 <div id="main"></div>
 <div id="panel"></div>
 <script>
@@ -69,7 +117,7 @@ var OPEN_JOB = Q.get('job') || '';
 var KEY = Q.get('k') || '';
 try { if (KEY) { if (localStorage.getItem('pfKey') !== KEY) localStorage.removeItem('pfBoard'); localStorage.setItem('pfKey', KEY); } else KEY = localStorage.getItem('pfKey') || ''; } catch (e) {}
 if (Q.get('k')) { try { history.replaceState(null, '', location.pathname + (OPEN_JOB ? '?job=' + encodeURIComponent(OPEN_JOB) : '')); } catch (e) {} }
-var B = null, J = null, S = { view: 'board', mine: false, focus: '', q: '', sel: '', tab: 'O', ask: null, wk: 0 };
+var B = null, J = null, S = { view: 'board', mine: false, focus: '', q: '', sel: '', tab: 'T', ask: null, wk: 0, stage: 'A', more: false, room: '', open: {} };
 var EDGE = { 'Not started': '#F07218', 'In progress': '#0891B2', 'Problem': '#D83A34', 'Closed': '#5B6472' };
 function h(tag, attrs, kids) {
   var e = document.createElement(tag); attrs = attrs || {};
@@ -93,7 +141,7 @@ function load() {
   if (!B) { try { var c = JSON.parse(localStorage.getItem('pfBoard') || 'null'); if (c && c.me) { B = c; B.stale = true; draw(); } } catch (e) {} }
   call('getBoard', [], function (b) {
     B = b; try { localStorage.setItem('pfBoard', JSON.stringify(b)); } catch (e) {}
-    if (OPEN_JOB && !S.sel) { openJob(OPEN_JOB, 'O'); OPEN_JOB = ''; } else draw();
+    if (OPEN_JOB && !S.sel) { openJob(OPEN_JOB, 'T'); OPEN_JOB = ''; } else draw();
   }, !!B, function () { B = null; J = null; try { localStorage.removeItem('pfBoard'); } catch (e) {} ['main', 'panel', 'who', 'today'].forEach(function (id) { var e = document.getElementById(id); if (e) e.innerHTML = ''; }); });
 }
 function stageOf(n) { return B.stages.filter(function (s) { return s.num === n; })[0] || {}; }
@@ -111,52 +159,97 @@ function shown() {
     return q.every(function (w) { return hay.indexOf(w) > -1; });
   });
 }
+var SHORT = { 1: 'Estimate', 2: 'Process', 3: 'Bids', 4: 'Team Meet', 5: 'Construction', 6: 'Reconcile', 7: 'Closed' };
+function late(j) { return FOCUS.late(j); }
+function attention(j) { return j.status === 'Problem' || slow(j) || late(j); }
+function phone() { return window.innerWidth <= 800; }
+if (S.stage == null) S.stage = 'A';
 function draw() {
-  document.getElementById('who').textContent = 'Signed in as ' + B.me.name + ' · Launchpads and Connect ' + B.asOf + (B.sfAsOf ? ' · Salesforce and QuickBooks ' + B.sfAsOf : '') + (B.stale ? ' · Updating...' : '');
+  var up = String(B.sfAsOf || B.asOf || '').replace(/\/\d{4}/, '');
+  document.getElementById('who').innerHTML = ''; document.getElementById('who').appendChild(h('span', {}, [B.me.name.split(' ')[0], h('br'), B.stale ? 'Updating...' : 'Data ' + up]));
   var nav = document.getElementById('nav'); nav.innerHTML = '';
-  [['Board', S.view === 'board', function () { S.view = 'board'; }], ['This week', S.view === 'week', function () { S.view = 'week'; }], ['All jobs', !S.mine, function () { S.mine = false; }], ['My jobs', S.mine, function () { S.mine = true; }]].forEach(function (n) {
+  [['Board', S.view === 'board', function () { S.view = 'board'; }], ['Week', S.view === 'week', function () { S.view = 'week'; }], ['Mine', S.mine, function () { S.mine = !S.mine; }]].forEach(function (n) {
     nav.appendChild(h('button', { cls: n[1] ? 'on' : '', on: { click: function () { n[2](); draw(); } } }, n[0]));
   });
   var base = B.jobs.filter(function (j) { return !S.mine || mineJob(j); });
   var t = document.getElementById('today'); t.innerHTML = '';
-  t.appendChild(h('b', { style: 'color:#1B2F57;letter-spacing:.04em' }, 'TODAY · ' + B.today));
-  if (B.daily && B.daily.url) t.appendChild(h('a', { href: B.daily.url, target: '_blank', style: 'font-weight:bold;color:#F07218;margin:0 6px' }, 'Priority list for ' + B.daily.forDay.replace(/, \d{4}$/, '')));
-  [['', 'All jobs'], ['help', 'Needs help'], ['slow', 'Slow'], ['fresh', 'Not started'], ['cash', 'Paid over estimate'], ['late', 'Invoice late']].forEach(function (c) {
-    var n = c[0] ? base.filter(FOCUS[c[0]]).length : base.length;
-    t.appendChild(h('button', { cls: 'chip' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; draw(); } } }, [h('b', {}, n), c[1]]));
+  var tools = h('div', { cls: 'tools' }, [h('span', { cls: 'small', style: 'font-weight:700' }, 'Show only:')]);
+  [['help', 'Needs help'], ['late', 'Invoice late']].forEach(function (c) {
+    var n = base.filter(FOCUS[c[0]]).length;
+    tools.appendChild(h('button', { cls: 'chip hot' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; draw(); } } }, [h('b', {}, n), c[1]]));
   });
-  var s = h('input', { type: 'search', placeholder: 'Find a job: address, owner, town, J-number, lead', value: S.q, style: 'flex:1 1 220px' });
-  s.addEventListener('input', function () { S.q = s.value; drawMain(); }); t.appendChild(s);
+  var extra = ['slow', 'fresh', 'cash'].indexOf(S.focus) > -1;
+  tools.appendChild(h('button', { cls: 'chip' + (extra ? ' on' : ''), on: { click: function () { S.more = !S.more; draw(); } } }, extra ? ({ slow: 'Slow', fresh: 'Not started', cash: 'Paid over est.' }[S.focus] + ' ✕') : 'Filters ▾'));
+  tools.appendChild(h('button', { cls: 'link', style: 'margin-left:auto;font-size:13px', on: { click: function () { S.key = !S.key; draw(); } } }, S.key ? 'Hide key' : 'Key ?'));
+  t.appendChild(tools);
+  if (S.key) t.appendChild(h('div', { cls: 'key' }, [
+    h('div', {}, [h('b', {}, 'Left edge of a box = status: '), h('i', { style: 'background:#F07218' }), 'Not started  ', h('i', { style: 'background:#0891B2' }), 'In progress  ', h('i', { style: 'background:#D83A34' }), 'Problem']),
+    h('div', {}, [h('b', {}, 'Dot = who pays us '), '(each insurance company or owner has its own color). The J-number is the Salesforce job.']),
+    h('div', {}, [h('b', {}, 'Day 3 of 14 '), '= days in this stage against its target. SLOW = past the target.']),
+    h('div', {}, [h('b', {}, 'Next '), '= the first item on the stage\'s exit list that is not done yet.']),
+    h('div', {}, [h('b', {}, 'Tap any box '), 'to open the job. Only Jim and Jake move a job to the next stage.'])]));
+  if (S.more) t.appendChild(h('div', { cls: 'more' }, [['slow', 'Slow'], ['fresh', 'Not started'], ['cash', 'Paid over estimate']].map(function (c) {
+    return h('button', { cls: 'chip' + (S.focus === c[0] ? ' on' : ''), on: { click: function () { S.focus = S.focus === c[0] ? '' : c[0]; S.more = false; draw(); } } }, [h('b', {}, base.filter(FOCUS[c[0]]).length), c[1]]);
+  }).concat([h('input', { type: 'search', placeholder: 'Find: address, owner, town, J-number, lead', value: S.q, on: { input: function (e) { S.q = e.target.value; drawMain(); } } })])));
+  else if (S.q) t.appendChild(h('div', { cls: 'more' }, [h('button', { cls: 'chip on', on: { click: function () { S.q = ''; draw(); } } }, 'Search: ' + S.q + ' ✕')]));
   drawMain(); drawPanel();
 }
 function box(j) {
-  var c = ownerColor(j.pays);
-  return h('button', { cls: 'box' + (j.status === 'Problem' ? ' prob' : ''), on: { click: function () { openJob(j.key, 'O'); } } }, [
+  var c = ownerColor(j.pays), sl = slow(j);
+  var dayTxt = j.stage === 7 ? 'day ' + j.days + ' of 60' : 'day ' + j.days + ' of ' + target(j);
+  return h('button', { cls: 'box' + (j.status === 'Problem' ? ' prob' : ''), on: { click: function () { openJob(j.key, 'T'); } } }, [
     h('span', { cls: 'edge', style: 'background:' + (EDGE[j.status] || '#5B6472') }),
-    h('span', { cls: 'body', style: 'border-top-color:' + c }, [
-      h('span', { cls: 'pays' }, [h('span', { style: 'color:' + c }, (j.pays || 'Owner to confirm').toUpperCase()), h('span', { style: 'color:#4A5361' }, j.sf.split(',')[0] || j.key)]),
-      j.status === 'Problem' ? h('span', { cls: 'red' }, 'PROBLEM: ' + (j.problem || 'see job')) : null,
+    h('span', { cls: 'body', style: 'border-top:none' }, [
+      h('span', { cls: 'pays' }, [h('span', { style: 'color:#4A5361' }, [h('i', { cls: 'dot', style: 'background:' + c }), (j.pays || 'Owner to confirm').toUpperCase()]), h('span', { style: 'color:#4A5361' }, j.sf.split(',')[0] || j.key)]),
       h('span', { cls: 'addr' }, j.addr),
-      h('span', { cls: 'small' }, [h('b', {}, j.owner || 'Owner name needed'), ' · ' + j.city + ' · Lead ' + (j.lead || 'not set')]),
-      h('span', { cls: 'small' }, [h('b', {}, j.status.toUpperCase()), ' · ', j.stage === 7 ? 'day ' + j.days + ' of 60' : (slow(j) ? j.days + ' days' : 'day ' + j.days + ' of ' + target(j)), slow(j) ? h('span', { cls: 'slow' }, ' · SLOW by ' + (j.days - target(j))) : null]),
-      h('span', { cls: 'small' }, [h('b', { style: 'color:#1B2F57' }, 'Next: '), j.next || 'not set']),
-      j.revenue || j.est || j.paid ? h('span', { cls: 'small' }, 'Contract ' + usd(j.revenue) + ' · ' + (j.estFrom === 'Salesforce' ? 'Est. cost ' : 'Subs + crew est. ') + usd(j.est) + ' · Paid out ' + usd(j.paid)) : null,
-      j.money && j.money.owed > 0.5 ? h('span', { cls: 'small' }, [h('b', { style: j.money.late > 0 ? 'color:#B32A25' : 'color:#1B2F57' }, 'Owed ' + usd(j.money.owed)), j.money.late > 0 ? h('span', { cls: 'red' }, ' · ' + j.money.late + ' days late') : null]) : null
-    ])
+      h('span', { cls: 'st', style: 'color:' + (j.status === 'Problem' ? '#B32A25' : '#1C2430') }, [j.status.toUpperCase() + ' · ' + dayTxt, sl ? h('span', { cls: 'slow' }, ' · SLOW +' + (j.days - target(j))) : null, late(j) ? h('span', { cls: 'slow' }, ' · INVOICE ' + j.money.late + 'd LATE') : null]),
+      h('span', { cls: 'nx' }, j.status === 'Problem' ? h('span', { cls: 'red' }, 'Problem: ' + (j.problem || 'see job')) : [h('b', { style: 'color:#1B2F57' }, 'Next: '), j.next || 'not set'])
+    ]),
+    h('span', { cls: 'chev' }, '›')
   ]);
 }
+function sortJ(a, b) { return (b.status === 'Problem') - (a.status === 'Problem') || b.days - a.days; }
 function drawMain() {
   var m = document.getElementById('main'); m.innerHTML = ''; var list = shown();
   if (S.view === 'week') return m.appendChild(week(list));
-  var cols = h('div', { cls: 'cols' });
+  // Phone: Attention + 7 stage tabs. Desktop: the 7 columns.
+  var ph = h('div', { cls: 'phone' }), tabs = h('div', { cls: 'stabs' }), att = list.filter(attention);
+  tabs.appendChild(h('button', { cls: 'stab att' + (S.stage === 'A' ? ' on' : ''), on: { click: function () { S.stage = 'A'; drawMain(); } } }, [att.length, h('small', {}, '⚑ Attention')]));
   B.stages.forEach(function (st) {
-    var js = list.filter(function (j) { return j.stage === st.num; }).sort(function (a, b) { return (b.status === 'Problem') - (a.status === 'Problem') || b.days - a.days; });
-    cols.appendChild(h('div', { cls: 'col' + (js.length ? '' : ' empty') }, [
+    var n = list.filter(function (j) { return j.stage === st.num; }).length;
+    tabs.appendChild(h('button', { cls: 'stab' + (S.stage === st.num ? ' on' : ''), on: { click: function () { S.stage = st.num; drawMain(); } } }, [n, h('small', {}, st.num + ' ' + SHORT[st.num])]));
+  });
+  ph.appendChild(tabs);
+  var body = h('div', { cls: 'list' });
+  if (S.stage === 'A') {
+    ph.appendChild(h('div', { cls: 'stagehead' }, [h('b', {}, 'Needs attention'), B.daily && B.daily.url ? h('a', { href: B.daily.url, target: '_blank', style: 'font-size:13px;color:#F07218' }, 'Priority list for ' + String(B.daily.forDay).split(',')[0] + ' ›') : null]));
+    ph.appendChild(h('p', { cls: 'help', style: 'padding:0 12px' }, 'Jobs with an open problem, an invoice past due, or more days in their stage than the target. Tap a stage number above to see every job in that stage.'));
+    var seen = {};
+    [['PROBLEMS', function (j) { return j.status === 'Problem'; }], ['INVOICE LATE', late], ['SLOW', slow]].forEach(function (g) {
+      var js = att.filter(function (j) { return !seen[j.key] && g[1](j); }).sort(sortJ);
+      if (!js.length) return; js.forEach(function (j) { seen[j.key] = 1; });
+      body.appendChild(h('div', { cls: 'grp' }, g[0] + ' · ' + js.length));
+      js.forEach(function (j) { body.appendChild(box(j)); });
+    });
+    if (!att.length) body.appendChild(h('p', { cls: 'small' }, 'Nothing needs attention. Pick a stage above.'));
+  } else {
+    var st = stageOf(S.stage), js = list.filter(function (j) { return j.stage === S.stage; }).sort(sortJ);
+    ph.appendChild(h('div', { cls: 'stagehead' }, [h('b', {}, st.num + ' ' + st.name)]));
+    ph.appendChild(h('p', { cls: 'help', style: 'padding:0 12px' }, 'Worked by ' + st.team + '. Target: ' + (st.num === 5 ? '14, 42 or 90 days by job level' : st.target + ' days') + '. Problems first, then the longest in the stage.'));
+    js.forEach(function (j) { body.appendChild(box(j)); });
+    if (!js.length) body.appendChild(h('p', { cls: 'small' }, 'No jobs in this stage' + (S.focus || S.q ? ' with this filter.' : '.')));
+  }
+  ph.appendChild(body); m.appendChild(ph);
+  var cols = h('div', { cls: 'cols desk' });
+  B.stages.forEach(function (st) {
+    var js = list.filter(function (j) { return j.stage === st.num; }).sort(sortJ);
+    cols.appendChild(h('div', { cls: 'col' }, [
       h('div', { cls: 'colhead' }, [h('span', { cls: 'num' }, st.num), h('div', {}, [h('h2', {}, st.name), h('div', { cls: 'sub' }, st.team), h('div', { cls: 'sub' }, [h('b', {}, js.length + (js.length === 1 ? ' job' : ' jobs'))])])])
     ].concat(js.map(box))));
   });
   m.appendChild(cols);
 }
+function pd(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], m[2] - 1, +m[3], 12) : new Date(v); }
 function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function week(list) {
   var keys = {}; list.forEach(function (j) { keys[j.key] = j; });
@@ -165,7 +258,7 @@ function week(list) {
   var rows = {};
   B.schedule.forEach(function (r) {
     if (!keys[r.Job_Key] || !r.Start_Date) return;
-    var a = new Date(r.Start_Date), b = new Date(r.End_Date || r.Start_Date), who = (r.Item_Type || 'Sub') + ' · ' + (r.Vendor || 'Vendor to assign');
+    var a = pd(r.Start_Date), b = pd(r.End_Date || r.Start_Date), who = (r.Item_Type || 'Sub') + ' · ' + (r.Vendor || 'Vendor to assign');
     days.forEach(function (d) { if (iso(d) >= iso(a) && iso(d) <= iso(b)) { rows[who] = rows[who] || {}; (rows[who][iso(d)] = rows[who][iso(d)] || []).push(r); } });
   });
   var tb = h('table', {}, [h('tr', {}, [h('th', {}, 'Who')].concat(days.map(function (d) { return h('th', {}, d.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' }) + (iso(d) === iso(new Date()) ? ' · TODAY' : '')); })))]);
@@ -174,32 +267,44 @@ function week(list) {
       var c = rows[who][iso(d)] || [], jobsHere = {}; c.forEach(function (r) { jobsHere[r.Job_Key] = 1; });
       var conf = who.indexOf('Crew') === 0 && Object.keys(jobsHere).length > 1;
       return h('td', {}, [conf ? h('div', { cls: 'red' }, Object.keys(jobsHere).length + ' JOBS, ONE CREW') : null].concat(c.map(function (r) {
-        return h('div', { cls: 'card' + (conf ? ' conf' : ''), style: 'cursor:pointer', on: { click: function () { openJob(r.Job_Key, 'L'); } } }, [h('b', {}, keys[r.Job_Key].addr), h('div', {}, r.Item)]);
+        return h('div', { cls: 'wcard' + (conf ? ' conf' : ''), style: 'cursor:pointer', on: { click: function () { openJob(r.Job_Key, 'L'); } } }, [h('b', {}, keys[r.Job_Key].addr), h('div', {}, r.Item)]);
       })));
     }))));
   });
-  return h('div', { cls: 'week' }, [h('div', { cls: 'row' }, [h('b', { style: 'color:#1B2F57;font-size:16px' }, 'Week of ' + days[0].toLocaleDateString('en-US')),
-    h('button', { cls: 'btn alt', on: { click: function () { S.wk--; drawMain(); } } }, 'Week earlier'), h('button', { cls: 'btn alt', on: { click: function () { S.wk = 0; drawMain(); } } }, 'This week'), h('button', { cls: 'btn alt', on: { click: function () { S.wk++; drawMain(); } } }, 'Week later')]),
-    Object.keys(rows).length ? tb : h('p', {}, 'Nothing is scheduled this week for the jobs showing. Dates are entered on a job, under L.')]);
+  var nav = h('div', { cls: 'row', style: 'justify-content:space-between;flex-wrap:nowrap' }, [h('button', { cls: 'back', 'aria-label': 'Week earlier', on: { click: function () { S.wk--; drawMain(); } } }, '‹'),
+    h('button', { cls: 'link', style: 'color:#1B2F57;font-size:16px', on: { click: function () { S.wk = 0; drawMain(); } } }, 'Week of ' + (days[0].getMonth() + 1) + '/' + days[0].getDate() + (S.wk ? ' · back to this week' : '')),
+    h('button', { cls: 'back', 'aria-label': 'Week later', on: { click: function () { S.wk++; drawMain(); } } }, '›')]);
+  if (!Object.keys(rows).length) return h('div', { cls: 'week' }, [nav, h('p', {}, 'Nothing is scheduled this week for the jobs showing. Dates are entered on a job, under L.')]);
+  // Phone: one card per day. Desktop: the grid.
+  var ph = h('div', { cls: 'phone' }, days.map(function (d) {
+    var items = []; Object.keys(rows).sort().forEach(function (who) { (rows[who][iso(d)] || []).forEach(function (r) { items.push({ who: who, r: r }); }); });
+    return h('div', { cls: 'card', style: 'margin-top:8px' }, [h('h3', {}, [d.toLocaleDateString('en-US', { weekday: 'long', month: 'numeric', day: 'numeric' }) + (iso(d) === iso(new Date()) ? ' · TODAY' : '')])].concat(items.length ? items.map(function (x) {
+      return h('button', { cls: 'tick', on: { click: function () { openJob(x.r.Job_Key, 'L'); } } }, h('span', {}, [h('b', {}, keys[x.r.Job_Key].addr), h('small', { style: 'display:block;color:#3D4654' }, x.who + ' · ' + x.r.Item)]));
+    }) : [h('div', { cls: 'small' }, 'Nothing scheduled.')]));
+  }));
+  return h('div', { cls: 'week' }, [nav, ph, h('div', { cls: 'desk' }, tb)]);
 }
-function openJob(key, tab) { S.sel = key; S.tab = tab; S.ask = null; if (JC[key]) { J = JC[key]; draw(); } call('getJob', [key], function (j) { JC[key] = j; if (S.sel === key) { J = j; draw(); } }, !!JC[key]); }
+function openJob(key, tab) { if (S.sel !== key) { S.room = ''; S.addDate = false; } S.sel = key; S.tab = tab; S.ask = null; if (JC[key]) { J = JC[key]; draw(); } call('getJob', [key], function (j) { JC[key] = j; if (S.sel === key) { J = j; draw(); } }, !!JC[key]); }
 function cur() { return B.jobs.filter(function (j) { return j.key === S.sel; })[0]; }
 function doAct(action, note) {
   call('act', [S.sel, action, note || ''], function (r) {
     if (r && r.needNote) { S.ask = { action: action, open: r.open, note: true }; drawPanel(); return; }
-    B = r; S.ask = null; openJob(S.sel, 'O');
+    B = r; S.ask = null; openJob(S.sel, 'T');
   });
 }
 function drawPanel() {
   var p = document.getElementById('panel'), j = S.sel && cur();
   if (!j || !J) { p.style.display = 'none'; return; }
   p.style.display = 'block'; p.innerHTML = '';
-  var tabs = [['O', 'Overview'], ['F', 'F · Financial'], ['S', 'S · Scope'], ['L', 'L · Labor & schedule'], ['D', 'D · Documents']];
+  var tabs = [['T', '★', 'Today'], ['S', 'S', 'Scope'], ['L', 'L', 'Schedule'], ['F', 'F', 'Money'], ['P', 'P', 'Photos'], ['D', 'D', 'Docs']];
   p.appendChild(h('div', { cls: 'top' }, [
-    h('div', { cls: 'row' }, [h('button', { cls: 'btn alt', on: { click: function () { S.sel = ''; J = null; draw(); } } }, '‹ Board'), h('b', { style: 'font-size:18px;color:#1B2F57' }, j.addr), h('span', { cls: 'small' }, (j.owner || 'Owner name needed') + ' · ' + j.city + ' · ' + (j.pays || 'Owner to confirm') + ' · ' + (j.sf || 'no J-number') + ' · ' + stageOf(j.stage).name + ' · ' + j.status)]),
-    h('div', { cls: 'tabs' }, tabs.map(function (t) { return h('button', { cls: S.tab === t[0] ? 'on' : '', on: { click: function () { S.tab = t[0]; S.ask = null; drawPanel(); } } }, t[1]); }))
+    h('div', { cls: 'jt' }, [h('button', { cls: 'back', 'aria-label': 'Back to board', on: { click: function () { S.sel = ''; J = null; draw(); } } }, '‹'),
+      h('div', {}, [h('b', {}, j.addr), h('span', {}, [(j.owner || 'Owner name needed') + ' · ' + j.city + ' · ', h('span', {}, [h('i', { cls: 'dot', style: 'background:' + ownerColor(j.pays) }), j.pays || 'Owner to confirm']), ' · ' + (j.sf.split(',')[0] || j.key)])])]),
+    h('div', { cls: 'tabs' }, tabs.map(function (t) { return h('button', { cls: (S.tab === t[0] ? 'on' : '') + (t[0] === 'P' ? ' later' : ''), on: { click: function () { S.tab = t[0]; S.ask = null; drawPanel(); p.scrollTop = 0; } } }, [t[1], h('small', {}, t[2])]); }))
   ]));
-  p.appendChild(h('div', { cls: 'pad' }, { O: tabO, F: tabF, S: tabS, L: tabL, D: tabD }[S.tab](j)));
+  var TH = { T: 'Where this job stands, what is next, and the buttons to move it.', S: 'Every scope line by room. Tap a room, then Done as the work is finished.', L: 'Crew, sub and material dates for this job.', F: 'Contract, cost, margin and what is owed. Show for every detail.', P: 'Job photos (coming later).', D: 'The job folder, stage summaries and the documents each stage needs.' };
+  p.appendChild(h('p', { cls: 'help', style: 'padding:8px 12px 0' }, TH[S.tab]));
+  p.appendChild(h('div', { cls: 'pad' }, { T: tabT, F: tabF, S: tabS, L: tabL, P: tabP, D: tabD }[S.tab](j)));
 }
 function confirmBox(text, needNote, yes) {
   var ta = needNote ? h('textarea', { rows: '2', placeholder: 'Type a short note', style: 'width:100%' }) : null, err = h('div', { cls: 'red' });
@@ -209,39 +314,65 @@ function confirmBox(text, needNote, yes) {
       if (b.nextSibling) b.nextSibling.style.display = 'none'; yes(ta ? ta.value.trim() : ''); } } }, 'Yes, I am sure'),
     h('button', { cls: 'btn alt', on: { click: function () { S.ask = null; drawPanel(); } } }, 'Cancel')])]);
 }
-function tabO(j) {
-  var st = stageOf(j.stage), next = stageOf(j.stage + 1).name, prev = stageOf(j.stage - 1).name, out = [], can = B.me.canMove;
-  if (j.status === 'Problem') out.push(h('div', { cls: 'red' }, 'Problem: ' + (j.problem || '')));
-  out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Next step: '), j.next]));
-  var acts = [];
+function actions(j) {
+  var st = stageOf(j.stage), next = stageOf(j.stage + 1).name, prev = stageOf(j.stage - 1).name, can = B.me.canMove, acts = [], out = [];
   function a(label, action, cls, text, note) { acts.push(h('button', { cls: 'btn ' + (cls || ''), on: { click: function () { S.ask = { action: action, text: text, note: note }; drawPanel(); } } }, label)); }
   if (j.stage < 7) {
     if (j.status === 'Problem') a('Problem solved', 'solved', '', 'Mark the problem on ' + j.addr + ' as solved? Are you sure?');
     else {
       if (can && j.status === 'Not started') a('Start', 'start', '', 'Mark ' + j.addr + ' as started? Are you sure?');
-      if (can && j.status === 'In progress') a('Complete, send to ' + next, 'complete', '', 'Mark ' + j.addr + ' complete in ' + st.name + ' and send it to ' + next + '? Are you sure?');
-      a('Mark problem', 'problem', 'warn', 'Mark ' + j.addr + ' as a problem? What is the problem?', true);
+      if (can && j.status === 'In progress') a('Complete → ' + SHORT[j.stage + 1], 'complete', '', 'Mark ' + j.addr + ' complete in ' + st.name + ' and send it to ' + next + '? Are you sure?');
+      a('Problem', 'problem', 'warn', 'Mark ' + j.addr + ' as a problem? What is the problem?', true);
     }
-    if (can && j.stage > 1) a('Bounce back to ' + prev, 'bounce', 'alt', 'Send ' + j.addr + ' back to ' + prev + '? What is missing?', true);
+    if (can && j.stage > 1) a('Bounce back', 'bounce', 'alt', 'Send ' + j.addr + ' back to ' + prev + '? What is missing?', true);
   }
   out.push(h('div', { cls: 'row' }, acts));
   if (S.ask) {
     var k = S.ask, text = k.open && k.open.length ? k.open.length + ' exit item(s) not done: ' + k.open.join('; ') + '. Send it on anyway? Type why.' : (k.text || 'Type a note to continue.');
     out.push(confirmBox(text, !!k.note, function (note) { doAct(k.action, note); }));
   }
-  if (!can) out.push(h('div', { cls: 'small' }, 'Only Jim and Jake move a box. Anyone can tick the exit list or raise a problem.'));
-  var ticked = {}; J.ticks.forEach(function (t) { if (String(t.Stage_Num) === String(j.stage)) ticked[t.Item] = 1; });
-  out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Exit list for ' + st.name)].concat((st.exit || []).map(function (it) {
-    var on = it.auto ? !!(j.auto || {})[it.t] : !!ticked[it.t];
-    return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; call('tick', [j.key, j.stage, it.t, !on], function (x) { J = x; JC[x.key] = x; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, it.t + (it.auto ? ' · ticks itself from the data' : ''))]);
-  }))));
-  out.push(h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'History')].concat(J.log.length ? J.log.slice().reverse().map(function (l) { return h('div', { cls: 'small' }, l.Timestamp + ' · ' + l.By + ' · ' + l.Action + (l.To_Stage && l.To_Stage !== l.From_Stage ? ' to ' + l.To_Stage : '') + (l.Note ? ' · ' + l.Note : '')); }) : [h('div', { cls: 'small' }, 'No moves logged yet.')])));
-  if (j.flags) out.push(h('div', { cls: 'small' }, 'Flag: ' + j.flags));
-  var links = h('div', { cls: 'row' });
-  if (j.launchpad) links.appendChild(h('a', { href: 'https://docs.google.com/spreadsheets/d/' + j.launchpad, target: '_blank' }, 'Launchpad'));
-  out.push(links);
+  out.push(h('p', { cls: 'help' }, can ? 'Complete sends the job to the next stage. Bounce back sends it to the one before, with a note. Problem flags it red for help.' : 'Only Jim and Jake move a job. Anyone can tick the exit list or raise a problem.'));
   return out;
 }
+function fold(key, title, kids, open) {
+  S.open = S.open || {}; var on = S.open[key] == null ? !!open : S.open[key];
+  return h('div', { cls: 'card' }, [h('h3', {}, [title, h('button', { cls: 'link', on: { click: function () { S.open[key] = !on; drawPanel(); } } }, on ? 'Hide' : 'Show')])].concat(on ? kids : []));
+}
+function tabT(j) {
+  var st = stageOf(j.stage), out = [], dayTxt = j.stage === 7 ? 'day ' + j.days + ' of 60' : 'day ' + j.days + ' of ' + target(j);
+  out.push(h('div', { cls: 'card edgecard', style: 'border-left-color:' + (EDGE[j.status] || '#5B6472') }, [
+    h('div', { cls: 'st' }, [j.status.toUpperCase() + ' · ' + st.num + ' ' + st.name, h('div', { style: 'font-weight:600;color:#3D4654' }, dayTxt + (slow(j) ? '' : '')), slow(j) ? h('span', { cls: 'slow' }, 'SLOW by ' + (j.days - target(j)) + ' days') : null]),
+    j.status === 'Problem' ? h('div', { cls: 'red' }, 'Problem: ' + (j.problem || '')) : null,
+    h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Next: '), j.next || 'not set']),
+    late(j) ? h('div', { cls: 'red' }, 'Invoice ' + j.money.late + ' days late · owed ' + usd(j.money.owed)) : null
+  ]));
+  out = out.concat(actions(j));
+  // Exit list
+  var ticked = {}; J.ticks.forEach(function (t) { if (String(t.Stage_Num) === String(j.stage)) ticked[t.Item] = 1; });
+  var items = (st.exit || []).map(function (it) { return { it: it, on: it.auto ? !!(j.auto || {})[it.t] : !!ticked[it.t] }; }), nOn = items.filter(function (x) { return x.on; }).length;
+  out.push(h('div', { cls: 'card' }, [h('h3', {}, ['EXIT LIST · ' + nOn + ' of ' + items.length + ' done']), h('p', { cls: 'help' }, 'What must be finished before this job leaves ' + st.name + '. Tap a line to tick it.')].concat(items.map(function (x) {
+    var it = x.it, on = x.on;
+    return h('button', { cls: 'tick', on: { click: function () { if (it.auto) return; call('tick', [j.key, j.stage, it.t, !on], function (r) { J = r; JC[r.key] = r; load(); }); } } }, [h('span', { cls: 'cb' + (on ? ' on' : '') }, on ? '✓' : ''), h('span', {}, [it.t, it.auto ? h('small', { style: 'display:block;color:#3D4654' }, 'Ticks itself from the data') : null])]);
+  }))));
+  // Scope at a glance
+  var rooms = roomGroups(), done = J.scope.filter(function (r) { return r.Done_State; }).length;
+  var sc = [h('h3', {}, ['SCOPE · ' + done + ' of ' + J.scope.length + ' lines done', J.scope.length ? h('button', { cls: 'link', on: { click: function () { S.tab = 'S'; drawPanel(); } } }, 'All rooms ›') : null]), h('p', { cls: 'help' }, 'Rooms with work still open. Tap one to mark lines done.')];
+  if (!J.scope.length) sc.push(h('div', { cls: 'small' }, 'No scope lines yet. They load from the Launchpad Scope tab.'));
+  else {
+    sc.push(h('div', { cls: 'bar8' }, h('i', { style: 'width:' + Math.round(done / J.scope.length * 100) + '%' })));
+    rooms.filter(function (g) { return g.done < g.lines.length; }).slice(0, 4).forEach(function (g) { sc.push(roomBtn(g)); });
+  }
+  out.push(h('div', { cls: 'card' }, sc));
+  // Schedule at a glance
+  var rows = J.schedule.slice().sort(function (a, b) { return pd(a.Start_Date) - pd(b.Start_Date); });
+  var up = rows.filter(function (r) { return pd(r.End_Date || r.Start_Date) >= new Date(new Date().toDateString()); }).slice(0, 3);
+  out.push(h('div', { cls: 'card' }, [h('h3', {}, ['SCHEDULE', h('button', { cls: 'link', on: { click: function () { S.tab = 'L'; drawPanel(); } } }, rows.length ? 'All dates ›' : 'Add a date ›')])].concat(up.length ? up.map(schedRow) : [h('div', { cls: 'small' }, rows.length ? 'Nothing coming up. Past dates are under Schedule.' : 'Nothing scheduled yet. Dates are normally set at Team Meet.')])));
+  out.push(fold('hist', 'HISTORY · ' + J.log.length, J.log.length ? J.log.slice().reverse().map(function (l) { return h('div', { cls: 'small' }, l.Timestamp + ' · ' + l.By + ' · ' + l.Action + (l.To_Stage && l.To_Stage !== l.From_Stage ? ' to ' + l.To_Stage : '') + (l.Note ? ' · ' + l.Note : '')); }) : [h('div', { cls: 'small' }, 'No moves logged yet.')]));
+  if (j.flags) out.push(h('div', { cls: 'small' }, 'Flag: ' + j.flags));
+  return out;
+}
+function md(s) { var d = pd(s); return isNaN(d) ? String(s || '') : (d.getMonth() + 1) + '/' + d.getDate(); }
+function schedRow(r) { return h('div', { cls: 'sched' }, [h('span', { cls: 'd' }, md(r.Start_Date) + (r.End_Date && r.End_Date !== r.Start_Date ? '–' + md(r.End_Date) : '')), h('span', {}, [h('b', {}, r.Item), h('div', { cls: 'small' }, (r.Item_Type || '') + ' · ' + (r.Vendor || 'Vendor to assign') + (r.Notes ? ' · ' + r.Notes : ''))])]); }
 function tile(l, v, sub, red) { return h('div', { cls: 'tile', style: red ? 'border-top-color:#D83A34' : '' }, [h('span', { cls: 'small' }, l), h('b', {}, v), h('span', { cls: 'small' }, sub || '')]); }
 function vk(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function insCell(j, v) {
@@ -276,39 +407,67 @@ function moneyPart(j) {
   return out;
 }
 function tabF(j) {
-  var f = J.fin;
-  if (!f || f.Read !== 'OK') return [h('p', { cls: 'small' }, j.launchpad ? 'This job has an older-style Launchpad, so its budget is not read yet.' : 'No Launchpad on this job, so there is no budget by vendor.')].concat(moneyPart(j));
-  function n(k) { return parseFloat(String(f[k]).replace(/[^0-9.\-]/g, '')) || 0; }
-  var rev = n('Revenue'), total = n('Total_Cost'), net = rev - total, mat = n('Material_Base') + n('Material_Tax') + n('Material_Contingency');
-  return [h('b', { style: 'color:#1B2F57' }, 'Launchpad budget'), h('div', { cls: 'tiles' }, [tile('Launchpad revenue', usd(rev), 'Scope + approved change orders'), tile('Estimated total cost', usd(total), 'Material, crew, subs, insurance, PM'),
-    tile('Estimated net margin', usd(net), (rev ? Math.round(net / rev * 1000) / 10 : 0) + '% against a 30% target', rev && net / rev < 0.3), tile('Subs + crew budget', usd(n('Labor_Only') + n('Sub_Pay')), 'Labor Only + Sub Pay'), tile('Material budget', usd(mat), 'Base, tax and contingency')])]
-    .concat(moneyPart(j)).concat([
-    h('b', { style: 'color:#1B2F57' }, 'Planned draws (Launchpad)'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, '%'), h('th', {}, 'Amount'), h('th', {}, 'Planned date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, d.Pct), h('td', {}, usd(String(d.Amount).replace(/[^0-9.\-]/g, ''))), h('td', {}, day(d.Planned_Date) || 'not set')]); }))),
-    h('b', { style: 'color:#1B2F57' }, 'Budget by vendor (Launchpad)'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Vendor'), h('th', {}, 'Cost type'), h('th', {}, 'Budget'), h('th', {}, 'Planned pay date'), h('th', {}, 'Insurance')])].concat(J.vendors.map(function (v) { return h('tr', {}, [h('td', {}, v.Vendor), h('td', {}, v.Cost_Type), h('td', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('td', {}, day(v.Planned_Pay_Date)), insCell(j, v)]); }))),
-    h('div', { cls: 'small' }, 'Allocations: project management ' + usd(n('PM_Allocation')) + ' · insurance ' + usd(n('Insurance')) + '. Launchpad read ' + f.Refreshed_At + '.')]);
+  var f = J.fin, m = j.money || {}, ok = f && f.Read === 'OK';
+  function n(k) { return ok ? parseFloat(String(f[k]).replace(/[^0-9.\-]/g, '')) || 0 : 0; }
+  // Jake, Dec 17: the Launchpad contract wins; Salesforce when there is no Launchpad.
+  var rev = ok ? n('Revenue') : (m.contract || 0), cost = ok ? n('Total_Cost') : (m.estCost || 0), net = rev - cost;
+  var paid = m.hasSF ? m.paidOut : (j.paidConnect || 0) + (j.matPaid || 0), inv = m.invoiced || 0, left = rev - inv;
+  var out = [h('div', { cls: 'tiles' }, [
+    tile('Contract', usd(rev), ok ? 'Launchpad' : (m.contract ? 'Salesforce (no Launchpad)' : 'Not set')),
+    tile('Estimated cost', usd(cost), ok ? 'Launchpad, all costs' : 'Salesforce estimate'),
+    tile('Margin', rev ? (Math.round(net / rev * 1000) / 10) + '%' : '-', usd(net) + ' · target 30%', rev && net / rev < 0.3),
+    tile('Paid out', usd(paid), m.hasSF ? 'Salesforce' : 'Connect receipts'),
+    tile('Owed to us', usd(m.owed || 0), m.late > 0 ? 'Oldest ' + m.late + ' days late' : 'Nothing late', m.late > 0),
+    tile('Left to invoice', usd(left), 'Contract less invoiced')])];
+  if (ok && m.contract && Math.abs(m.contract - rev) > 1) out.push(h('div', { cls: 'red' }, 'Check: Salesforce contract is ' + usd(m.contract) + ', Launchpad is ' + usd(rev) + '.'));
+  var conn = (j.paidConnect || 0) + (j.matPaid || 0);
+  if (m.hasSF && conn > 0 && Math.abs(conn - m.paidOut) > 1) out.push(h('div', { cls: conn > m.paidOut ? 'red' : 'small' }, 'Check: Connect receipts show ' + usd(conn) + ' paid out, Salesforce ' + usd(m.paidOut) + '.'));
+  var all = [];
+  if (ok) all.push(h('div', { cls: 'tiles' }, [tile('Subs + crew budget', usd(n('Labor_Only') + n('Sub_Pay')), 'Labor Only + Sub Pay'), tile('Material budget', usd(n('Material_Base') + n('Material_Tax') + n('Material_Contingency')), 'Base, tax, contingency')]));
+  all = all.concat(moneyPart(j));
+  if (ok) all = all.concat([h('b', { style: 'color:#1B2F57' }, 'Planned draws (Launchpad)'),
+    h('table', {}, [h('tr', {}, [h('th', {}, 'Draw'), h('th', {}, 'Amount'), h('th', {}, 'Date')])].concat(J.draws.map(function (d) { return h('tr', {}, [h('td', {}, d.Draw), h('td', {}, usd(String(d.Amount).replace(/[^0-9.\-]/g, ''))), h('td', {}, day(d.Planned_Date) || 'not set')]); }))),
+    h('b', { style: 'color:#1B2F57' }, 'Budget by vendor (Launchpad)')].concat(J.vendors.map(function (v) { return h('div', { cls: 'sched' }, [h('span', { style: 'flex:1' }, [h('b', {}, v.Vendor), h('div', { cls: 'small' }, v.Cost_Type + (day(v.Planned_Pay_Date) ? ' · pay ' + day(v.Planned_Pay_Date) : ''))]), h('span', { style: 'text-align:right' }, [h('b', {}, usd(String(v.Budget).replace(/[^0-9.\-]/g, ''))), h('div', { cls: 'small' }, insCell(j, v).textContent)])]); }))
+    .concat([h('div', { cls: 'small' }, 'Allocations: project management ' + usd(n('PM_Allocation')) + ' · insurance ' + usd(n('Insurance')) + '. Launchpad read ' + f.Refreshed_At + '.')]));
+  else all.unshift(h('p', { cls: 'small' }, j.launchpad ? 'Older-style Launchpad: budget not read yet.' : 'No Launchpad on this job, so there is no budget by vendor.'));
+  out.push(fold('fall', 'ALL MONEY DETAIL', all, false));
+  return out;
 }
-var SV = 'Category';
+// Scope (Jake, Dec 17): rooms, tap to open, no money. Strictly scope work tracking.
+function roomGroups() {
+  var g = {}; J.scope.forEach(function (r) { var k = r.Room || 'Room not set'; (g[k] = g[k] || []).push(r); });
+  return Object.keys(g).sort().map(function (k) { return { room: k, lines: g[k], done: g[k].filter(function (r) { return r.Done_State; }).length }; });
+}
+function roomBtn(g) {
+  var all = g.done === g.lines.length;
+  return h('button', { cls: 'rm ' + (all ? 'done' : 'open'), on: { click: function () { S.room = g.room; S.tab = 'S'; drawPanel(); } } }, [h('span', {}, g.room), h('span', { cls: 'cnt' }, (all ? '✓ ' : '') + g.done + ' of ' + g.lines.length + ' ›')]);
+}
+function scopeLine(r) {
+  var t = h('div', { cls: 't' }, [r.Item, h('small', {}, [r.Qty + ' ' + r.Unit + ' · ' + (r.Vendor || 'Not assigned') + (r.Category ? ' · ' + r.Category : '')])]);
+  if (r.Done_State) {
+    t.appendChild(h('small', { cls: 'ok' }, '✓ ' + (r.Done_State === 'Changed' ? 'Done, changed' : 'Done') + ' · ' + r.Done_By + ' · ' + r.Done_At));
+    if (r.Change_Note) t.appendChild(h('small', { style: 'border-left:3px solid #F07218;padding-left:6px' }, r.Change_Note));
+    return h('div', { cls: 'ln' }, [t, h('div', { cls: 'b' }, [h('button', { cls: 'btn alt sm', on: { click: function () { if (confirm('Reopen this line? It goes back to not complete.')) call('markScope', [r.Line_ID, '', ''], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Reopen')])]);
+  }
+  t.appendChild(h('button', { cls: 'link', style: 'font-size:12px;margin-top:2px', on: { click: function () { var n = prompt('Done, with a change. What changed from the scope?'); if (n && n.trim()) call('markScope', [r.Line_ID, 'Changed', n.trim()], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Done with a change'));
+  return h('div', { cls: 'ln' }, [t, h('div', { cls: 'b' }, [
+    h('button', { cls: 'btn sm', style: 'min-width:72px', on: { click: function () { if (confirm('Mark done: ' + r.Room + ' · ' + r.Item + '? Are you sure?')) call('markScope', [r.Line_ID, 'Done', ''], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Done')])]);
+}
 function tabS(j) {
   if (!J.scope.length) return [h('p', {}, 'No scope lines loaded. They come from the Launchpad Scope tab at the next refresh.')];
-  var keyOf = { Category: 'Category', Room: 'Room', Vendor: 'Vendor' }[SV], groups = {}, done = 0;
-  J.scope.forEach(function (r) { var k = r[keyOf] || 'Not set'; (groups[k] = groups[k] || []).push(r); if (r.Done_State) done++; });
-  var out = [h('div', { cls: 'row' }, [h('b', { style: 'color:#1B2F57' }, done + ' of ' + J.scope.length + ' scope lines complete'), h('span', {}, 'View by')].concat(['Category', 'Room', 'Vendor'].map(function (v) { return h('button', { cls: 'btn ' + (SV === v ? '' : 'alt'), on: { click: function () { SV = v; drawPanel(); } } }, v); })))];
-  Object.keys(groups).sort().forEach(function (g) {
-    out.push(h('b', { style: 'color:#1B2F57;background:#EEF1F6;padding:6px 8px;border-left:4px solid #1B2F57' }, g + ' · ' + groups[g].filter(function (r) { return r.Done_State; }).length + ' of ' + groups[g].length + ' complete'));
-    out.push(h('table', {}, [h('tr', {}, ['Vendor', 'Room', 'Item', 'Qty', 'Unit', 'Receive', 'Pay', 'Completion'].map(function (c) { return h('th', {}, c); }))].concat(groups[g].map(function (r) {
-      var cell;
-      if (r.Done_State) cell = h('td', {}, [h('b', {}, '✓ ' + (r.Done_State === 'Changed' ? 'Done, changed' : 'Done')), ' ' + r.Done_At + ' · ' + r.Done_By + ' ', r.Change_Note ? h('div', { style: 'border-left:3px solid #F07218;padding-left:6px' }, r.Change_Note) : null,
-        h('button', { cls: 'btn alt', on: { click: function () { if (confirm('Reopen this line? It goes back to not complete.')) call('markScope', [r.Line_ID, '', ''], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Reopen')]);
-      else cell = h('td', {}, [h('button', { cls: 'btn alt', on: { click: function () { if (confirm('Mark complete: ' + r.Room + ' · ' + r.Item + '? Are you sure?')) call('markScope', [r.Line_ID, 'Done', ''], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Done'), ' ',
-        h('button', { cls: 'btn alt', on: { click: function () { var n = prompt('What changed from the scope?'); if (n && n.trim()) call('markScope', [r.Line_ID, 'Changed', n.trim()], function (x) { J = x; JC[x.key] = x; drawPanel(); }); } } }, 'Done, with a change')]);
-      return h('tr', {}, [h('td', {}, r.Vendor || 'Not assigned'), h('td', {}, [h('b', {}, r.Room)]), h('td', {}, r.Item), h('td', {}, r.Qty), h('td', {}, r.Unit), h('td', {}, usd(String(r.Receive).replace(/[^0-9.\-]/g, ''))), h('td', {}, usd(String(r.Pay).replace(/[^0-9.\-]/g, ''))), cell]);
-    }))));
+  var gs = roomGroups(), done = J.scope.filter(function (r) { return r.Done_State; }).length;
+  var out = [h('div', { cls: 'card' }, [h('h3', {}, [done + ' OF ' + J.scope.length + ' LINES DONE', h('button', { cls: 'link', on: { click: function () { S.openOnly = !S.openOnly; drawPanel(); } } }, S.openOnly ? 'Show all lines' : 'Open lines only')]), h('div', { cls: 'bar8' }, h('i', { style: 'width:' + Math.round(done / J.scope.length * 100) + '%' }))])];
+  gs.forEach(function (g) {
+    var on = S.room === g.room;
+    out.push(h('button', { cls: 'rm ' + (g.done === g.lines.length ? 'done' : 'open'), on: { click: function () { S.room = on ? '' : g.room; drawPanel(); } } }, [h('span', {}, g.room), h('span', { cls: 'cnt' }, g.done + ' of ' + g.lines.length + (on ? ' ▾' : ' ›'))]));
+    if (on) out.push(h('div', { cls: 'card', style: 'margin-top:-6px' }, g.lines.filter(function (r) { return !S.openOnly || !r.Done_State; }).map(scopeLine)));
   });
   return out;
 }
 function tabL(j) {
+  var rows = J.schedule.slice().sort(function (a, b) { return pd(a.Start_Date) - pd(b.Start_Date); }), out = [];
+  out.push(h('div', { cls: 'card' }, [h('h3', {}, ['SCHEDULE · ' + rows.length])].concat(rows.length ? rows.map(schedRow) : [h('div', { cls: 'small' }, 'Not on the schedule yet. Crew, sub and material dates are normally set at Team Meet.')])));
+  if (!S.addDate) { out.push(h('button', { cls: 'btn', on: { click: function () { S.addDate = true; drawPanel(); } } }, '+ Add a date or note')); return out; }
   var f = {}, form = h('div', { cls: 'ask' }, [h('b', { style: 'color:#1B2F57' }, 'Add a date or note')]);
   function fld(label, key, el) { f[key] = el; form.appendChild(h('label', { cls: 'small', style: 'display:flex;flex-direction:column;gap:3px;font-weight:700' }, [label, el])); }
   fld('Type', 'Item_Type', h('select', {}, ['Crew', 'Sub', 'Material'].map(function (o) { return h('option', {}, o); })));
@@ -319,28 +478,25 @@ function tabL(j) {
   fld('Lead time (days)', 'Lead_Days', h('input', { type: 'number', min: '0' }));
   fld('Man days (crew only)', 'Man_Days', h('input', { type: 'number', min: '0', step: '0.1' }));
   fld('Notes', 'Notes', h('textarea', { rows: '2' }));
-  form.appendChild(h('button', { cls: 'btn', on: { click: function () {
+  form.appendChild(h('div', { cls: 'row' }, [h('button', { cls: 'btn', on: { click: function () {
     var o = { Job_Key: j.key }; Object.keys(f).forEach(function (k) { o[k] = f[k].value; });
     if (!o.Item.trim() || !o.Start_Date) { msg('Type the item and pick a start date.'); return; }
     if (!confirm('Save ' + o.Item + ' for ' + j.addr + ', starting ' + o.Start_Date + '? Are you sure?')) return;
-    call('saveSchedule', [o], function (b) { B = b; openJob(j.key, 'L'); });
-  } } }, 'Save'));
-  var rows = J.schedule.slice().sort(function (a, b) { return new Date(a.Start_Date) - new Date(b.Start_Date); });
-  return [rows.length ? h('table', {}, [h('tr', {}, ['Type', 'Item', 'Vendor', 'Start / ordered', 'Finish / arrives', 'Lead days', 'Man days', 'Notes'].map(function (c) { return h('th', {}, c); }))].concat(rows.map(function (r) {
-    return h('tr', {}, [r.Item_Type, r.Item, r.Vendor, r.Start_Date, r.End_Date, r.Lead_Days, r.Man_Days, r.Notes].map(function (c) { return h('td', {}, c); }));
-  }))) : h('p', {}, 'Not on the schedule yet. Crew, sub and material dates are normally set at Team Meet.'), form];
+    call('saveSchedule', [o], function (b) { B = b; S.addDate = false; openJob(j.key, 'L'); });
+  } } }, 'Save'), h('button', { cls: 'btn alt', on: { click: function () { S.addDate = false; drawPanel(); } } }, 'Cancel')]));
+  out.push(form); return out;
+}
+function tabP(j) {
+  return [h('div', { cls: 'dash' }, [h('b', {}, 'Photos: coming later. '), (j.photos ? j.photos + ' photos are in Five Star Connect for this job.' : 'No photos in Five Star Connect for this job yet.')])];
 }
 function tabD(j) {
-  var sums = (J.log || []).filter(function (r) { return r.Action === 'complete' && r.Summary; }), links = h('div', { cls: 'row' });
-  if (j.folder) links.appendChild(h('a', { href: 'https://drive.google.com/drive/folders/' + j.folder, target: '_blank' }, 'Job folder in Drive'));
-  else links.appendChild(h('span', { cls: 'small' }, 'No job folder linked yet. Put its Drive folder ID in the Jobs tab (Drive_Folder_ID).'));
-  return [links,
-    h('p', { cls: 'small' }, 'Each stage gets a folder inside the job folder\'s "Project Flow" folder. Completing a stage files a one-page summary there.'),
-    sums.length ? h('table', {}, [h('tr', {}, [h('th', {}, 'Stage completed'), h('th', {}, 'When'), h('th', {}, 'Summary')])].concat(sums.map(function (r) {
-      var ok = /^https:/.test(r.Summary); return h('tr', {}, [h('td', {}, r.From_Stage), h('td', {}, r.Timestamp), h('td', {}, ok ? h('a', { href: r.Summary, target: '_blank' }, 'Open PDF') : r.Summary)]);
-    }))) : null,
-    h('p', { cls: 'small' }, 'Required documents by stage:'),
-    h('table', {}, [h('tr', {}, [h('th', {}, 'Stage'), h('th', {}, 'Required documents'), h('th', {}, 'Status')])].concat(B.stages.map(function (s) { return h('tr', {}, [h('td', {}, s.num + ' ' + s.name), h('td', {}, s.docs), h('td', {}, s.num < j.stage ? 'Stage passed' : (s.num === j.stage ? 'In this stage now' : ''))]); })))];
+  var sums = (J.log || []).filter(function (r) { return r.Action === 'complete' && r.Summary; }), st = stageOf(j.stage), out = [];
+  out.push(h('div', { cls: 'card' }, [h('h3', {}, ['JOB FOLDER']), j.folder ? h('a', { href: 'https://drive.google.com/drive/folders/' + j.folder, target: '_blank' }, 'Open the job folder in Drive ›') : h('div', { cls: 'small' }, 'No job folder linked yet (Jobs tab, Drive_Folder_ID).'),
+    j.launchpad ? h('a', { href: 'https://docs.google.com/spreadsheets/d/' + j.launchpad, target: '_blank' }, 'Open the Launchpad ›') : null]));
+  out.push(h('div', { cls: 'card' }, [h('h3', {}, ['NEEDED IN THIS STAGE']), h('div', {}, st.docs || 'Nothing listed.')]));
+  out.push(h('div', { cls: 'card' }, [h('h3', {}, ['STAGE SUMMARIES · ' + sums.length])].concat(sums.length ? sums.map(function (r) { var ok = /^https:/.test(r.Summary); return h('div', { cls: 'sched' }, [h('span', { style: 'flex:1' }, [h('b', {}, r.From_Stage), h('div', { cls: 'small' }, r.Timestamp)]), ok ? h('a', { href: r.Summary, target: '_blank' }, 'PDF ›') : h('span', { cls: 'small' }, r.Summary)]); }) : [h('div', { cls: 'small' }, 'A one-page summary is filed each time a stage is completed.')])));
+  out.push(fold('docs', 'DOCUMENTS BY STAGE', B.stages.map(function (s) { return h('div', { cls: 'sched' }, [h('span', { cls: 'd', style: 'width:auto;min-width:22px' }, s.num), h('span', {}, [h('b', {}, s.name), h('div', { cls: 'small' }, s.docs)])]); }), false));
+  return out;
 }
 load();
 </script>
