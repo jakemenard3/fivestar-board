@@ -19,6 +19,7 @@ header small{color:#C9D6EA;font-size:11px;text-align:right;line-height:1.2}
 .seg button{min-height:34px;padding:0 10px;border:none;background:transparent;color:#fff;font-weight:700;font-size:13px}
 .seg button.on{background:var(--orange);color:var(--navy)}
 .tools{display:flex;gap:6px;align-items:center;padding:8px 12px 0;flex-wrap:wrap}
+.cos{display:flex;margin:8px 12px 0;border:2px solid var(--navy);border-radius:8px;overflow:hidden;max-width:520px}.cos button{flex:1;min-height:44px;border:none;background:#fff;color:var(--navy);font-weight:800;font-size:15px}.cos button.on{background:var(--navy);color:#fff}
 .chip{min-height:38px;padding:0 10px;border-radius:19px;border:1px solid #B9C0CA;background:#fff;color:var(--ink);font-weight:700;font-size:13px;display:inline-flex;gap:6px;align-items:center}
 .chip b{font-size:15px;color:var(--navy)}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip.on b{color:#fff}
 .chip.hot b{color:#B32A25}.chip.on.hot b{color:#fff}
@@ -165,9 +166,13 @@ function slow(j) { return j.status !== 'Closed' && j.stage < 7 && j.days > targe
 function ownerColor(p) { var o = B.owners.filter(function (o) { var t = (o.Account + ',' + o.Other_Spellings).toLowerCase(); return p && t.indexOf(p.toLowerCase()) > -1; })[0]; return o ? o.Color : '#2E3192'; }
 function mineJob(j) { var n = B.me.connectName.toLowerCase(), first = B.me.name.split(' ')[0]; return j.lead.toLowerCase() === n || (stageOf(j.stage).who || '').indexOf(first) > -1; }
 var FOCUS = { help: function (j) { return j.status === 'Problem'; }, slow: slow, fresh: function (j) { return j.status === 'Not started'; }, cash: function (j) { return j.paid > 0 && j.est > 0 && j.paid > j.est; }, late: function (j) { return j.money && j.money.late > 0 && j.money.owed > 0.5; } };
+// Dwell Homes section (Jake, Dec 22): Jim and Jake switch companies, Nicole sees Dwell only, everyone else Five Star only. The server decides what is sent.
+function co(j) { return !!j.dwell === dw(); }
+function dw() { return !!B.me.dwell && (!!B.me.dwellOnly || S.co === 'dwell'); }
 function shown() {
   var q = S.q.toLowerCase().split(/\s+/).filter(String);
   return B.jobs.filter(function (j) {
+    if (!co(j)) return false;
     if (S.mine && !mineJob(j)) return false;
     if (S.focus && !FOCUS[S.focus](j)) return false;
     var hay = [j.addr, j.city, j.owner, j.pays, j.lead, j.sf, j.key].join(' ').toLowerCase();
@@ -190,6 +195,9 @@ function draw() {
   var t = document.getElementById('today'); t.innerHTML = '';
   // Jake, Dec 18: the Show only chips are gone; this row now holds the Financials tab (Jim, Joe, Jake) and Find.
   var tools = h('div', { cls: 'tools' });
+  if (B.me.dwell && !B.me.dwellOnly && S.view !== 'fin') t.appendChild(h('div', { cls: 'cos' }, [['', 'Five Star Builders'], ['dwell', 'Dwell Homes']].map(function (c) {
+    var on = (S.co || '') === c[0]; return h('button', { cls: on ? 'on' : '', 'aria-pressed': String(on), on: { click: function () { S.co = c[0]; S.stage = 'A'; S.sel = ''; J = null; draw(); } } }, c[1] + ' · ' + B.jobs.filter(function (j) { return !!j.dwell === !!c[0]; }).length);
+  })));
   if (B.me.fin) tools.appendChild(h('button', { cls: 'chip fin' + (S.view === 'fin' ? ' on' : ''), on: { click: function () { S.view = S.view === 'fin' ? 'board' : 'fin'; draw(); } } }, [h('b', {}, '$'), 'Financials']));
   if (S.view !== 'fin') tools.appendChild(h('button', { cls: 'chip' + (S.more || S.q ? ' on' : ''), on: { click: function () { S.more = !S.more; draw(); } } }, S.q ? 'Find: ' + S.q : 'Find ▾'));
   tools.appendChild(h('button', { cls: 'link', style: 'margin-left:auto;font-size:13px', on: { click: function () { S.key = !S.key; draw(); } } }, S.key ? 'Hide key' : 'Key ?'));
@@ -233,7 +241,7 @@ function drawMain() {
   ph.appendChild(tabs);
   var body = h('div', { cls: 'list' });
   if (S.stage === 'A') {
-    ph.appendChild(h('div', { cls: 'stagehead' }, [h('b', {}, 'Needs attention'), B.daily && B.daily.url ? h('a', { href: B.daily.url, target: '_blank', style: 'font-size:13px;color:#F07218' }, 'Priority list for ' + String(B.daily.forDay).split(',')[0] + ' ›') : null]));
+    ph.appendChild(h('div', { cls: 'stagehead' }, [h('b', {}, 'Needs attention'), B.daily && B.daily.url && !dw() ? h('a', { href: B.daily.url, target: '_blank', style: 'font-size:13px;color:#F07218' }, 'Priority list for ' + String(B.daily.forDay).split(',')[0] + ' ›') : null]));
     ph.appendChild(h('p', { cls: 'help', style: 'padding:0 12px' }, 'Jobs with an open problem, an invoice past due, or more days in their stage than the target. Tap a stage number above to see every job in that stage.'));
     var seen = {};
     [['PROBLEMS', function (j) { return j.status === 'Problem'; }], ['INVOICE LATE', late], ['SLOW', slow]].forEach(function (g) {
@@ -242,7 +250,10 @@ function drawMain() {
       body.appendChild(h('div', { cls: 'grp' }, g[0] + ' · ' + js.length));
       js.forEach(function (j) { body.appendChild(box(j)); });
     });
-    if (!att.length) body.appendChild(h('p', { cls: 'small' }, 'Nothing needs attention. Pick a stage above.'));
+    // Few Dwell Homes jobs: list the rest under Attention so no job is hidden behind a stage number.
+    var rest = dw() ? list.filter(function (j) { return !seen[j.key] && j.stage < 7; }).sort(sortJ) : [];
+    if (rest.length) { body.appendChild(h('div', { cls: 'grp', style: 'color:#1B2F57' }, 'OTHER OPEN JOBS · ' + rest.length)); rest.forEach(function (j) { body.appendChild(box(j)); }); }
+    if (!att.length && !rest.length) body.appendChild(h('p', { cls: 'small' }, 'Nothing needs attention. Pick a stage above.'));
   } else {
     var st = stageOf(S.stage), js = list.filter(function (j) { return j.stage === S.stage; }).sort(sortJ);
     ph.appendChild(h('div', { cls: 'stagehead' }, [h('b', {}, st.num + ' ' + st.name)]));
