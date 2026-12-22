@@ -97,21 +97,44 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 6px;
 #msg{margin:8px 12px 0;padding:10px;border-radius:6px;background:#fff;border:1px solid var(--line);display:none}
 .week{margin:10px 12px 16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
 .wcard{border:1px solid #E3E6EB;border-left:5px solid #9AA3AF;border-radius:4px;padding:4px 6px;margin-bottom:4px;font-size:12px}.wcard.conf{border-left-color:var(--red)}
-.fin{padding-bottom:24px}.fhead{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:10px 12px 0}.fhead small,.fkr small,.fowed small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;padding:10px 12px;align-items:start}
-.fcard{background:#fff;border:1.5px solid #8C95A3;border-top:5px solid var(--navy);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}.fcard.owed{border-top-color:var(--orange)}
-.fch{display:flex;justify-content:space-between;gap:10px}.fch b{display:block;color:var(--navy);font-size:16px;line-height:1.2}.fch span{font-size:12px;color:var(--mute)}
-.fowed{text-align:right;flex:none}.fowed b{font-size:20px;color:#B32A25;white-space:nowrap}
-.fkr{display:flex;flex-wrap:wrap;gap:6px 14px}.fkr b{font-size:14px;white-space:nowrap}
-.fsec{border-top:1px solid #E3E6EB;padding-top:6px}.fsh{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--navy);text-transform:uppercase;margin-bottom:2px}
-.fln{display:grid;grid-template-columns:20px 44px minmax(0,1fr) auto;column-gap:6px;align-items:center;font-size:13px;padding:2px 0}.fln .doc{font-size:11px;font-weight:800;color:var(--mute)}.fln .am{text-align:right;font-weight:700;white-space:nowrap}
-.fln .nt{grid-column:3/5;font-size:11.5px;color:var(--mute)}.fln.pd .am{color:#066A80}.fln.ni{color:var(--mute)}
-.fi{display:inline-block;width:16px;height:16px;border-radius:4px;text-align:center;line-height:16px;font-size:12px;font-weight:900}.fi.paid{background:var(--cyan);color:#fff;border-radius:50%}.fi.owed{border:2px solid var(--red)}.fi.ni{border:1.5px dashed #8C95A3}
-.fpay{background:#F7F8FB;border-radius:8px;padding:8px 10px;font-size:13px}.fpt{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--navy);margin-bottom:2px}.fpk{font-size:11.5px;font-weight:800;color:var(--orange);margin-top:6px}
-.fpv{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #E3E6EB}.fpv small{display:block;font-size:11.5px;color:var(--mute)}.fpv>b{white-space:nowrap}
-.fpr{display:flex;justify-content:space-between;gap:8px;padding:1px 0}.fpr b{white-space:nowrap}.fpr.net{border-top:1px solid #C9CED6;margin-top:3px;padding-top:3px;font-weight:800}.fpr.net b{color:#066A80}.fpr.net.neg b{color:#B32A25}.fpr.mut{color:var(--mute)}
+.fin{padding-bottom:24px}.fhead{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:10px 12px 0}.fhead small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:12px;padding:10px 12px;align-items:start}
+.fwide{width:100%;max-width:1240px;margin-left:auto!important;margin-right:auto!important}
+.fcard{container-type:inline-size;background:#fff;border:1.5px solid #8C95A3;border-top:5px solid var(--navy);border-radius:8px;padding:12px;min-width:0}.fcard.owed{border-top-color:var(--orange)}
+.fcb{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.fch b{display:block;color:var(--navy);font-size:17px;line-height:1.2}.fch span{font-size:12.5px;color:var(--mute)}
+.fks{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.fpn{border:1.5px solid var(--navy);border-radius:8px;overflow:hidden;min-width:0;background:#fff;align-self:start}
+.fpn>h4{margin:0;background:var(--navy);color:#fff;font-size:12.5px;letter-spacing:.06em;padding:7px 10px;display:flex;justify-content:space-between;gap:8px}.fpn>h4 span{font-weight:600;letter-spacing:0;color:#C9D6EA}
+.fkb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.fk{border:none;background:#fff;text-align:left;padding:8px 10px;color:var(--ink);min-width:0}.fk:last-child:nth-child(odd){grid-column:1/-1}
+.fk small{display:block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--mute);white-space:nowrap}.fk b{display:block;font-size:16px;color:var(--navy);white-space:nowrap}.fk em{font-style:normal;font-size:14px;font-weight:800}
+button.fk small:after{content:' ›';color:var(--cyan);font-size:14px;line-height:0}
+.fr{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 14px;gap:4px 8px;align-items:baseline;padding:7px 10px;border:none;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font-size:13.5px}
+.fr>.n{grid-column:1/-1;min-width:0;line-height:1.25;overflow-wrap:anywhere}.fr>.n b{color:var(--navy)}.fr>.n small{display:block;font-size:12px;color:var(--mute)}.fr>.n small.red{color:#B32A25}
+.fr>.m{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.fr>.m.z{color:#6B7480;font-weight:500}.fr>.go{color:var(--cyan);font-weight:800;text-align:right}
+.fr.hd{background:#E4E9F2;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--navy);border-bottom:1.5px solid var(--navy)}.fr.hd>.n{display:none}
+.fr.gp{background:#EEF1F6;border-top:1.5px solid var(--navy);border-bottom:1.5px solid #8C95A3}.fr.hd+.fr.gp{border-top:none}.fr.gp>*{font-weight:800!important;color:var(--navy)}
+.fr.tt{background:#fff;border-top:2.5px solid var(--navy);border-bottom:none}.fr.tt>*{font-weight:800!important;color:var(--navy)}
+.fmore{display:block;width:100%;min-height:38px;border:none;border-bottom:1px solid var(--line);background:#fff;color:#066A80;font-weight:800;font-size:13px;text-align:left;padding:6px 10px}
+.fi{display:inline-block;width:16px;height:16px;border-radius:4px;text-align:center;line-height:16px;font-size:12px;font-weight:900;margin-right:6px;vertical-align:-1px}.fi.paid{background:var(--cyan);color:#fff;border-radius:50%}.fi.owed{border:2px solid var(--red)}.fi.ni{border:1.5px dashed #8C95A3}
+.fpr{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13.5px}.fpr:last-child{border-bottom:none}.fpr b{white-space:nowrap;font-variant-numeric:tabular-nums}.fpr.net{background:#EEF1F6;font-weight:800}.fpr.net b{color:#066A80}.fpr.net.neg b{color:#B32A25}
+@container (min-width:480px){.fr{grid-template-columns:minmax(0,1fr) 92px 92px 92px 12px}.fr>.n{grid-column:auto}.fr.hd>.n{display:block}}
+@container (min-width:600px){.fks{grid-template-columns:4fr 3fr 3fr}.fks .fk:nth-child(n){grid-column:auto}.fks .fpn:nth-child(n+2) .fkb{grid-template-columns:minmax(0,1fr)}}
+@container (min-width:900px){.fcb{grid-template-columns:5fr 6fr}.fcb>.fch,.fcb>.fks{grid-column:1/-1}.fks .fpn:nth-child(n) .fkb{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.fks{grid-template-columns:10fr 7.4fr 7.6fr}.fks .fk{padding:8px 8px}.fks .fk b{font-size:15px}.fks .fk em{font-size:13.5px}.fks .fpn:last-child .fkb{grid-template-columns:1fr 1fr!important}}
+.fnote{padding:6px 10px;border-top:1px solid var(--line);font-size:12px;color:#8A3A05;font-weight:700}
+.fcol{display:grid;gap:12px;min-width:0;align-content:start}
+@media(hover:hover){button.fr:hover,button.fk:hover,.fmore:hover{background:#E3F4F8}}
+button.fr:focus-visible,button.fk:focus-visible,.fmore:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+#pop{border:none;border-radius:12px;padding:0;width:min(620px,calc(100vw - 24px));max-height:min(86vh,760px);color:var(--ink);box-shadow:0 12px 40px rgba(27,47,87,.45)}#pop[open]{display:flex;flex-direction:column}#pop::backdrop{background:rgba(20,30,50,.5)}
+.ph{background:var(--navy);color:#fff;border-bottom:4px solid var(--orange);padding:10px 12px 10px 14px;display:flex;gap:10px;align-items:flex-start}.ph div{flex:1;min-width:0}.ph b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.ph span{font-size:12.5px;color:#C9D6EA}
+.px{flex:none;width:44px;height:44px;border-radius:8px;border:1px solid #C9D6EA;background:transparent;color:#fff;font-size:20px;font-weight:800}
+.pb{overflow:auto;padding:12px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.pb>*{flex:none}.pt{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));border:1.5px solid var(--navy);border-radius:8px;overflow:hidden}.pt div{padding:7px 10px;box-shadow:0 0 0 .5px #B9C0CA}.pt small{display:block;font-size:11px;font-weight:800;color:var(--mute)}.pt b{font-size:15.5px;color:var(--navy);white-space:nowrap}
+.pr{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}.pr.hd{font-size:11px;font-weight:800;color:var(--navy);border-bottom:1.5px solid var(--navy);padding-bottom:4px}.pr.tt{border-top:2px solid var(--navy);border-bottom:none;font-weight:800;color:var(--navy)}
+.pr>b,.pr>:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pr small{display:block;color:var(--mute);font-size:12px}.pr span{overflow-wrap:anywhere}.ret{display:inline-block;background:#FCE9DC;color:#8A3A05;border-radius:4px;padding:0 6px;font-size:11.5px;font-weight:800;margin-right:5px}.pr.rt>b{color:#8A3A05}
 .fsect{padding:6px 12px 0}.fsect h2{margin:8px 0 4px;font-size:15px;color:var(--navy)}.ftw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
-.chip.fin{border-color:var(--orange);color:var(--navy)}.chip.fin.on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.chip.fin{padding-bottom:0;border-color:var(--orange);color:var(--navy)}.chip.fin.on{background:var(--orange);border-color:var(--orange);color:var(--navy)}
 .desk{display:none}
 @media(min-width:801px){.phone{display:none}.desk{display:block}.cols.desk{display:grid}.tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 </style>
@@ -337,15 +360,15 @@ function drawPanel() {
   var p = document.getElementById('panel'), j = S.sel && cur();
   if (!j || !J) { p.style.display = 'none'; return; }
   p.style.display = 'block'; p.innerHTML = '';
-  var tabs = [['T', '★', 'Today'], ['S', 'S', 'Scope'], ['L', 'L', 'Schedule'], ['F', 'F', 'Money'], ['P', 'P', 'Photos'], ['D', 'D', 'Docs']];
+  var tabs = [['T', '★', 'Today'], ['S', 'S', 'Scope'], ['L', 'L', 'Schedule'], ['F', 'F', 'Financials'], ['P', 'P', 'Photos'], ['D', 'D', 'Docs']];
   p.appendChild(h('div', { cls: 'top' }, [
     h('div', { cls: 'jt' }, [h('button', { cls: 'back', 'aria-label': 'Back to board', on: { click: function () { S.sel = ''; J = null; draw(); } } }, '‹'),
       h('div', {}, [h('b', {}, j.addr), h('span', {}, [(j.owner || 'Owner name needed') + ' · ' + j.city + ' · ', h('span', {}, [h('i', { cls: 'dot', style: 'background:' + ownerColor(j.pays) }), j.pays || 'Owner to confirm']), ' · ' + (j.sf.split(',')[0] || j.key)])])]),
     h('div', { cls: 'tabs' }, tabs.map(function (t) { return h('button', { cls: (S.tab === t[0] ? 'on' : '') + (t[0] === 'P' ? ' later' : ''), on: { click: function () { S.tab = t[0]; S.ask = null; drawPanel(); p.scrollTop = 0; } } }, [t[1], h('small', {}, t[2])]); }))
   ]));
-  var TH = { T: 'Where this job stands, what is next, and the buttons to move it.', S: 'Every scope line by room. Tap a room, then Done as the work is finished.', L: 'Crew, sub and material dates for this job.', F: 'Money in and money out for this job: invoices, checks, who still gets paid, cash left and margin.', P: 'Job photos (coming later).', D: 'The job folder, stage summaries and the documents each stage needs.' };
-  p.appendChild(h('p', { cls: 'help', style: 'padding:8px 12px 0' }, TH[S.tab]));
-  p.appendChild(h('div', { cls: 'pad' }, { T: tabT, F: tabF, S: tabS, L: tabL, P: tabP, D: tabD }[S.tab](j)));
+  var TH = { T: 'Where this job stands, what is next, and the buttons to move it.', S: 'Every scope line by room. Tap a room, then Done as the work is finished.', L: 'Crew, sub and material dates for this job.', F: 'Money in, money out and margin for this job. Tap anything with a › to see the payments behind it.', P: 'Job photos (coming later).', D: 'The job folder, stage summaries and the documents each stage needs.' };
+  p.appendChild(h('p', { cls: 'help' + (S.tab === 'F' ? ' fwide' : ''), style: 'padding:8px 12px 0' }, TH[S.tab]));
+  p.appendChild(h('div', { cls: 'pad' + (S.tab === 'F' ? ' fwide' : '') }, { T: tabT, F: tabF, S: tabS, L: tabL, P: tabP, D: tabD }[S.tab](j)));
 }
 function confirmBox(text, needNote, yes) {
   var ta = needNote ? h('textarea', { rows: '2', placeholder: 'Type a short note', style: 'width:100%' }) : null, err = h('div', { cls: 'red' });
@@ -459,54 +482,123 @@ function finIcon(st) {
   if (st === 'Not yet invoiced') return h('span', { cls: 'fi ni', title: 'Not invoiced yet' }, '');
   return h('span', { cls: 'fi owed', title: st }, '');
 }
-/** One card: every Salesforce job in js (an original and its supplements), their invoice lines, who still gets paid and the cash left. */
-function finCard(js, lines) {
-  js = js.slice().sort(function (a, b) { return (/sup/i.test(a.addr) ? 1 : 0) - (/sup/i.test(b.addr) ? 1 : 0) || a.job.localeCompare(b.job); });
-  var T = { revenue: 0, collected: 0, owed: 0, toInvoice: 0, paidOut: 0, leftCrew: 0, leftMat: 0, leftRes: 0, mr: 0, mb: 0, mp: 0 };
-  js.forEach(function (j) { ['revenue', 'collected', 'owed', 'toInvoice', 'paidOut', 'leftCrew', 'leftMat', 'leftRes'].forEach(function (k) { T[k] += j[k]; }); if (j.est != null) { T.mr += j.revenue; T.mb += j.budget; T.mp += j.paidOut + j.leftCrew + j.leftMat + j.leftRes; } });
-  var est = T.mr > 0 ? (T.mr - T.mb) / T.mr : null, proj = T.mr > 0 ? (T.mr - T.mp) / T.mr : null, main = js[0];
-  var c = h('div', { cls: 'fcard' + (T.owed > 0.005 ? ' owed' : '') });
-  c.appendChild(h('div', { cls: 'fch' }, [h('div', {}, [h('b', {}, main.addr + (main.city ? ', ' + main.city : '')), h('span', {}, js.map(function (j) { return j.job; }).join(' + ') + ' · ' + main.status)]),
-    h('div', { cls: 'fowed' }, [h('small', {}, 'OWED TO US'), h('b', { style: T.owed > 0.005 ? '' : 'color:#066A80' }, usd2(T.owed))])]));
-  c.appendChild(h('div', { cls: 'fkr' }, [['TOTAL REVENUE', usd2(T.revenue)], ['COLLECTED', usd2(T.collected)], ['TO INVOICE', usd2(T.toInvoice)]].map(function (k) { return h('div', {}, [h('small', {}, k[0]), h('b', {}, k[1])]); })
-    .concat([h('div', { style: 'margin-left:auto;text-align:right' }, [h('small', {}, 'MARGIN EST / PROJ'), h('b', { style: 'color:' + mTone(proj) }, est == null ? 'No budget' : pct(est) + ' / ' + pct(proj))])])));
-  c.appendChild(h('div', { cls: 'bar8' }, h('i', { style: 'width:' + (T.revenue > 0 ? Math.min(100, T.collected / T.revenue * 100) : 0) + '%' })));
-  js.forEach(function (j) {
-    var ls = lines.filter(function (l) { return l.job === j.job; }).sort(function (a, b) { return String(a.invDate || a.planned || '9').localeCompare(String(b.invDate || b.planned || '9')) || a.sched.localeCompare(b.sched); });
-    var sec = h('div', { cls: 'fsec' }, [h('div', { cls: 'fsh' }, [h('span', {}, (ls[0] ? ls[0].section : (/sup/i.test(j.addr) ? 'Supplement' : 'Original scope')) + (js.length > 1 ? ' · ' + j.job : '')), h('span', {}, usd2(j.revenue))])]);
-    if (!ls.length) sec.appendChild(h('div', { cls: 'small' }, 'No invoice schedule in Salesforce.'));
-    ls.forEach(function (l) {
-      var nt = l.status === 'Paid' ? (l.check ? 'Check ' + l.check + (l.checkDate ? ' · ' + md(l.checkDate) : '') : 'Paid' + (l.note ? ' · ' + l.note : ''))
-        : l.status === 'Owed' ? 'Sent ' + md(l.invDate) + (l.days != null ? ' · ' + l.days + ' days' : '') + (l.open < l.amount - 0.01 ? ' · ' + usd2(l.open) + ' left' : '')
-        : l.status === 'Not yet invoiced' ? 'Not invoiced yet' + (l.planned ? ' · planned ' + md(l.planned) : '') : l.status;
-      sec.appendChild(h('div', { cls: 'fln ' + (l.status === 'Paid' ? 'pd' : l.status === 'Not yet invoiced' ? 'ni' : 'op') }, [finIcon(l.status), h('span', { cls: 'doc' }, l.doc || '-'), h('span', {}, l.sched),
-        h('span', { cls: 'am' }, usd2(l.amount)), h('span', { cls: 'nt' + (l.days > 45 ? ' red' : '') }, nt)]));
-    });
-    c.appendChild(sec);
+// ----- Pop-up (Jake, Dec 22): the detail opens over the page, from data already loaded, so nobody loses their place.
+function pop(title, sub, kids) {
+  var d = document.getElementById('pop'); if (d) d.remove();
+  var x = h('button', { cls: 'px', 'aria-label': 'Close', on: { click: function () { d.close(); } } }, '✕');
+  d = h('dialog', { id: 'pop', 'aria-label': title, on: { click: function (e) { if (e.target === d) d.close(); }, close: function () { d.remove(); } } },
+    [h('div', { cls: 'ph' }, [h('div', {}, [h('b', {}, title), h('span', {}, sub || '')]), x]), h('div', { cls: 'pb' }, kids)]);
+  document.body.appendChild(d); d.showModal();
+}
+function popTiles(a) { return h('div', { cls: 'pt' }, a.map(function (t) { return h('div', {}, [h('small', {}, t[0]), h('b', { style: t[2] ? 'color:' + t[2] : '' }, t[1])]); })); }
+function popRow(a, b, c, cls) { return h('div', { cls: 'pr ' + (cls || '') }, [h('span', {}, a), h('span', {}, b), h('b', {}, c)]); }
+/** The payments of one Salesforce line, from its text: "9/15/26 $75.00 (note); 9/18/26 $-119.47 (return)". The older load cuts the text at
+ *  400 characters, so its last piece is dropped there; 'rest' is whatever the listed payments do not add up to. */
+function payList(p) {
+  var t = String(p.payouts || ''), a = t ? t.split(/; (?=(?:\d+\/\d+(?:\/\d+)?|no date) \$)/) : [], out = [], sum = 0;
+  if (t.length === 400 && !/\d\/\d+\/\d\d \$/.test(t)) a.pop();
+  a.forEach(function (x) { var m = /^(\d+\/\d+(?:\/\d+)?|no date) \$(-?[\d,]+(?:\.\d+)?)(?: \(([\s\S]*)\))?$/.exec(x); if (!m) return; var v = parseFloat(m[2].replace(/,/g, '')); sum += v; out.push({ date: m[1], amount: v, note: m[3] || '', vendor: p.vendor, type: p.type, po: p.po }); });
+  return { list: out, sum: sum, rest: Math.round((p.paid - sum) * 100) / 100 };
+}
+function payRows(list, who) {
+  return list.map(function (x) {
+    var ret = x.amount < 0, sub = who ? x.note : '', odd = !ret && /\breturn(s|ed)?\b/i.test(x.note);
+    return popRow(x.date, [ret ? h('span', { cls: 'ret' }, 'Return') : null, who ? x.vendor : (x.note || (ret ? '' : 'Payment, no note')), sub ? h('small', {}, sub) : null, odd ? h('small', { style: 'color:#B32A25;font-weight:700' }, 'Check: the note says return, but it is entered as a payment') : null], usd2(x.amount), ret ? 'rt' : '');
   });
-  // Who still gets paid (A/P): every vendor line with money left, biggest first.
-  var pay = []; js.forEach(function (j) { j.pay.forEach(function (p) { if (p.left > 0.005 || p.over > 0.005) pay.push(p); }); });
-  pay.sort(function (a, b) { return b.left - a.left; });
-  var cin = T.owed + T.toInvoice, net = cin - T.leftCrew - T.leftMat;
-  var box = h('div', { cls: 'fpay' }, [h('div', { cls: 'fpt' }, 'WHO STILL GETS PAID')]);
-  if (!pay.length) box.appendChild(h('div', { cls: 'small' }, T.paidOut || T.mb ? 'Nobody: every Salesforce cost line is paid.' : 'No cost budget in Salesforce for this job.'));
+}
+function restNote(p, L) {
+  if (Math.abs(L.rest) < 0.01) return null;
+  return h('p', { cls: 'help' }, L.list.length ? usd2(L.rest) + ' more was paid on this line. Those payments are in Salesforce and are not in this list yet.' : 'Salesforce marks this line paid, with no payment records (date, check) under it.');
+}
+function popVendor(p) {
+  var L = payList(p), back = L.list.filter(function (x) { return x.amount < 0; }).reduce(function (s, x) { return s + x.amount; }, 0);
+  pop(p.vendor, [p.type, p.po, p.kind].filter(String).join(' · '), [
+    popTiles([['ESTIMATED', usd2(p.budget)], ['PAID TO DATE', usd2(p.paid)], p.over > 0.005 ? ['OVER BY', usd2(p.over), '#B32A25'] : ['REMAINING', usd2(p.left)]].concat(back ? [['RETURNS', usd2(back), '#8A3A05']] : []))]
+    .concat(p.paid || L.list.length ? [h('div', {}, [popRow('DATE', 'PAYMENT', 'AMOUNT', 'hd')].concat(payRows(L.list), Math.abs(L.rest) >= 0.01 ? [popRow('', L.list.length ? 'Not listed here' : 'Paid, no detail', usd2(L.rest))] : [], [popRow('', 'Paid to date', usd2(p.paid), 'tt')])), restNote(p, L)] : [h('p', { cls: 'help' }, 'Nothing paid on this line yet.')])
+    .concat([h('p', { cls: 'small', style: 'margin:0' }, 'From Salesforce. Voided payments are left out.')]));
+}
+function popAllPaid(pay, total) {
+  var all = [], rest = 0; pay.forEach(function (p) { var L = payList(p); all = all.concat(L.list); rest += L.rest; });
+  function k(d) { var a = String(d).split('/'); return a.length < 2 ? 0 : (+(a[2] || 0)) * 10000 + a[0] * 100 + +a[1]; }
+  all.sort(function (a, b) { return k(b.date) - k(a.date); }); rest = Math.round(rest * 100) / 100;
+  pop('Paid to date', all.length + ' payments and returns, newest first', [h('div', {}, [popRow('DATE', 'PAID TO', 'AMOUNT', 'hd')].concat(payRows(all, true), Math.abs(rest) >= 0.01 ? [popRow('', ['Not listed here', h('small', {}, 'In Salesforce, but the payment detail is missing or not loaded')], usd2(rest))] : [], [popRow('', 'Paid to date', usd2(total), 'tt')]))]);
+}
+function invWhen(l) {
+  return l.status === 'Paid' ? 'Paid' + (l.checkDate ? ' ' + md(l.checkDate) : '') + (l.check ? ' · check ' + l.check : (l.note ? ' · ' + l.note : ''))
+    : l.status === 'Owed' ? 'Sent ' + md(l.invDate) + (l.days != null ? ' · ' + l.days + ' days' : '')
+    : l.status === 'Not yet invoiced' ? 'Not invoiced yet' + (l.planned ? ' · planned ' + md(l.planned) : '') : l.status;
+}
+function popInvoice(l) {
+  var r = [['Status', l.status === 'Owed' ? 'Owed, ' + l.days + ' days since it was sent' : l.status], ['Salesforce line', l.sched], ['For', l.section + ' · ' + l.job], ['Invoice date', md(l.invDate) || 'Not sent'], ['Planned date', md(l.planned) || 'Not set']];
+  if (l.paid > 0.005) r = r.concat([['Date received', l.checkDate ? md(l.checkDate) : 'Not matched to a QuickBooks payment'], ['Check or reference', l.check || l.note || 'Not entered']]);
+  else if (l.note) r.push(['Note', l.note]);
+  if (l.checkTotal != null) r.push(['Payment total', usd2(l.checkTotal) + (l.checkTotal > l.amount + 0.01 ? ' (this check also paid other invoices)' : '')]);
+  pop(l.doc ? 'Invoice ' + l.doc : 'Invoice not sent yet', l.addr, [popTiles([['AMOUNT', usd2(l.amount)], ['RECEIVED', usd2(l.paid), '#066A80'], ['STILL OWED', usd2(l.open), l.open > 0.005 ? '#B32A25' : '']]),
+    h('div', {}, r.map(function (x) { return h('div', { cls: 'pr', style: 'grid-template-columns:130px minmax(0,1fr)' }, [h('span', { style: 'color:#3D4654' }, x[0]), h('span', { style: 'text-align:left;white-space:normal;font-weight:700' }, x[1])]); }))]);
+}
+function popInvoices(title, ls, field, total) {
+  pop(title, ls.length + (ls.length === 1 ? ' invoice' : ' invoices'), [ls.length ? h('div', {}, [popRow('INVOICE', 'DETAIL', 'AMOUNT', 'hd')].concat(ls.map(function (l) { return popRow(l.doc || '-', [invWhen(l), h('small', {}, l.section + ' · ' + l.sched)], usd2(l[field])); }), [popRow('', 'Total', usd2(total), 'tt')])) : h('p', { cls: 'help' }, 'Nothing here.')]);
+}
+function noBud(T) { return T.nobud.length && T.nrev ? ' Leaves out ' + usd2(T.nrev) + ' of revenue with no cost estimate (' + T.nobud.join(', ') + ').' : ''; }
+function popMargin(T) {
+  function r(a, b, c) { return popRow('', a, usd2(b), c); }
+  var left = T.mp - T.mpaid;
+  pop('How the margin is worked out', 'Target 30%', [
+    h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Estimated'), r('Revenue', T.mr), r('Less estimated costs', -T.mb), popRow('', 'Margin, ' + pct((T.mr - T.mb) / T.mr), usd2(T.mr - T.mb), 'tt')]),
+    h('div', {}, [h('b', { style: 'color:#1B2F57' }, 'Projected'), r('Revenue', T.mr), r('Less paid to date', -T.mpaid), r('Less remaining to pay', -left), popRow('', 'Margin, ' + pct((T.mr - T.mp) / T.mr), usd2(T.mr - T.mp), 'tt')]),
+    h('p', { cls: 'help' }, 'Projected drops below estimated when a line goes over its estimate. Insurance cost is not in either number.' + noBud(T))]);
+}
+/** One card: every Salesforce job in js (an original and its supplements). full = the job's own Financials tab: every cost line shows. */
+function finCard(js, lines, full) {
+  js = js.slice().sort(function (a, b) { return (/sup/i.test(a.addr) ? 1 : 0) - (/sup/i.test(b.addr) ? 1 : 0) || a.job.localeCompare(b.job); });
+  var T = { revenue: 0, collected: 0, owed: 0, toInvoice: 0, budget: 0, paidOut: 0, leftCrew: 0, leftMat: 0, leftRes: 0, mr: 0, mb: 0, mp: 0, mpaid: 0, nobud: [], nrev: 0 };
+  js.forEach(function (j) { ['revenue', 'collected', 'owed', 'toInvoice', 'budget', 'paidOut', 'leftCrew', 'leftMat', 'leftRes'].forEach(function (k) { T[k] += j[k]; }); if (j.est != null) { T.mr += j.revenue; T.mb += j.budget; T.mpaid += j.paidOut; T.mp += j.paidOut + j.leftCrew + j.leftMat + j.leftRes; } else { T.nobud.push(j.job); T.nrev += j.revenue; } });
+  var ok = T.mr > 0, est = ok ? (T.mr - T.mb) / T.mr : null, proj = ok ? (T.mr - T.mp) / T.mr : null, main = js[0], left = T.leftCrew + T.leftMat + T.leftRes;
+  var mine = lines.filter(function (l) { return js.some(function (j) { return j.job === l.job; }); }), pay = []; js.forEach(function (j) { pay = pay.concat(j.pay); });
+  function by(f) { return mine.filter(function (l) { return Math.abs(l[f]) > 0.005; }); }
+  function kp(l, v, color, go, em) { return h(go ? 'button' : 'div', go ? { cls: 'fk', on: { click: go } } : { cls: 'fk' }, [h('small', {}, l), h('b', { style: color ? 'color:' + color : '' }, [v, em ? h('em', {}, ' · ' + em) : null])]); }
+  function panel(t, sub, kids) { return h('section', { cls: 'fpn' }, [h('h4', {}, [t, sub ? h('span', {}, sub) : null])].concat(kids)); }
+  function money(v, c) { return h('span', { cls: 'm' + (Math.abs(v) < 0.005 ? ' z' : ''), style: c && Math.abs(v) > 0.005 ? 'color:' + c : '' }, usd2(v)); }
+  function row(cls, name, a, b, c, go) { return h(go ? 'button' : 'div', go ? { cls: 'fr ' + cls, on: { click: go } } : { cls: 'fr ' + cls }, [h('span', { cls: 'n' }, name), a, b, c, h('span', { cls: 'go' }, go ? '›' : '')]); }
+  function head(n, a, b, c) { function m(t) { return h('span', { cls: 'm' }, t); } return row('hd', n, m(a), m(b), m(c)); }
+  var c = h('div', { cls: 'fcard' + (T.owed > 0.005 ? ' owed' : '') }), g = h('div', { cls: 'fcb' }); c.appendChild(g);
+  g.appendChild(h('div', { cls: 'fch' }, [h('b', {}, main.addr + (main.city ? ', ' + main.city : '')), h('span', {}, js.map(function (j) { return j.job; }).join(' + ') + ' · ' + main.status)]));
+  g.appendChild(h('div', { cls: 'fks' }, [
+    panel('MONEY IN', '', [h('div', { cls: 'fkb' }, [kp('REVENUE', usd2(T.revenue), '', function () { popInvoices('Total revenue', mine, 'amount', T.revenue); }), kp('COLLECTED', usd2(T.collected), '#066A80', function () { popInvoices('Payments received', by('paid'), 'paid', T.collected); }),
+      kp('OWED TO US', usd2(T.owed), T.owed > 0.005 ? '#B32A25' : '', function () { popInvoices('Owed to us', by('open'), 'open', T.owed); }), kp('TO INVOICE', usd2(T.toInvoice), '', function () { popInvoices('Still to invoice', mine.filter(function (l) { return l.status === 'Not yet invoiced'; }), 'amount', T.toInvoice); })])]),
+    panel('MONEY OUT', '', [h('div', { cls: 'fkb' }, [kp('ESTIMATED', usd2(T.budget)), kp('PAID TO DATE', usd2(T.paidOut), '', function () { popAllPaid(pay, T.paidOut); }), kp('REMAINING', usd2(left), left > 0.005 ? '#9A4508' : '')])]),
+    panel('MARGIN', '', [h('div', { cls: 'fkb' }, est == null ? [kp('MARGIN', 'No cost estimate')] : [kp('ESTIMATED', usd2(T.mr - T.mb), mTone(est), function () { popMargin(T); }, pct(est)), kp('PROJECTED', usd2(T.mr - T.mp), mTone(proj), function () { popMargin(T); }, pct(proj))])].concat(est != null && noBud(T) ? [h('div', { cls: 'fnote' }, noBud(T).trim())] : []))]));
+  // Money in: one line per invoice.
+  var inv = [head('INVOICE', 'AMOUNT', 'RECEIVED', 'OWED')];
+  js.forEach(function (j) {
+    var ls = mine.filter(function (l) { return l.job === j.job; }).sort(function (a, b) { return String(a.invDate || a.planned || '9').localeCompare(String(b.invDate || b.planned || '9')) || a.sched.localeCompare(b.sched); });
+    inv.push(row('gp', (j !== main && !/sup/i.test(j.addr) ? j.addr : (ls[0] ? ls[0].section : (/sup/i.test(j.addr) ? 'Supplement' : 'Original scope'))) + (js.length > 1 ? ' · ' + j.job : ''), money(j.revenue), money(j.collected), money(j.owed)));
+    if (!ls.length) inv.push(h('div', { cls: 'small', style: 'padding:8px 10px' }, 'No invoice schedule in Salesforce.'));
+    ls.forEach(function (l) { inv.push(row('', [finIcon(l.status), h('b', {}, l.doc || 'Not sent'), h('small', { cls: l.status === 'Owed' && l.days > 45 ? 'red' : '' }, invWhen(l))], money(l.amount), money(l.paid, '#066A80'), money(l.open, '#B32A25'), function () { popInvoice(l); })); });
+  });
+  if (js.length > 1) inv.push(row('tt', 'Total', money(T.revenue), money(T.collected), money(T.owed)));
+  // Money out, laid out like the Salesforce job page: estimated, paid to date, remaining. Lines with money left come first.
+  var out = [head('SUB / VENDOR', 'ESTIMATED', 'PAID', 'REMAINING')];
   ['Crew / subs', 'Material', 'Reserve'].forEach(function (k) {
     var ps = pay.filter(function (p) { return p.kind === k; }); if (!ps.length) return;
-    box.appendChild(h('div', { cls: 'fpk' }, k === 'Reserve' ? 'Unassigned reserve (Misc, Contingency, Owner Refund)' : k));
+    ps.sort(function (a, b) { return (b.over > 0.005) - (a.over > 0.005) || b.left - a.left || b.budget - a.budget; });
+    function sum(f) { return ps.reduce(function (s, p) { return s + p[f]; }, 0); }
+    out.push(row('gp', k === 'Reserve' ? 'Reserve (Misc, Contingency, Owner Refund)' : k, money(sum('budget')), money(sum('paid')), money(sum('left'))));
+    var key = 'fp|' + main.job + '|' + k, open = full || S.open[key], done = ps.filter(function (p) { return p.left < 0.005 && p.over < 0.005; });
     ps.forEach(function (p) {
-      box.appendChild(h('div', { cls: 'fpv' }, [h('div', {}, [h('b', {}, p.vendor), h('small', {}, (p.type ? p.type + ' · ' : '') + p.po + ' · budget ' + usd2(p.budget) + ' · paid ' + usd2(p.paid) + (p.lastPaid ? ' (last ' + md(p.lastPaid) + ')' : ''))]),
-        p.over > 0.005 ? h('b', { cls: 'red' }, 'Over by ' + usd2(p.over)) : h('b', {}, usd2(p.left))]));
+      if (!open && done.indexOf(p) > -1) return;
+      out.push(row('', [h('b', {}, p.vendor), h('small', {}, [p.type, p.po].filter(String).join(' · ') + (p.left < 0.005 && p.paid > 0 && p.over < 0.005 ? ' · paid in full' : '')), p.over > 0.005 ? h('small', { cls: 'red' }, 'Over by ' + usd2(p.over)) : null], money(p.budget), money(p.paid), money(p.left, '#9A4508'), function () { popVendor(p); }));
     });
+    if (!full && done.length) out.push(h('button', { cls: 'fmore', on: { click: function () { S.open[key] = !open; var n = finCard(js, lines, full); c.replaceWith(n); } } }, open ? 'Hide lines with nothing left to pay' : 'Show ' + done.length + (done.length === 1 ? ' line' : ' lines') + ' with nothing left to pay'));
   });
-  box.appendChild(h('div', { cls: 'fpt', style: 'margin-top:8px' }, 'REMAINING CASH FLOW'));
+  if (!pay.length) out.push(h('div', { cls: 'small', style: 'padding:8px 10px' }, 'No costs in Salesforce for this job.'));
+  else { out.push(row('tt', 'Total', money(T.budget), money(T.paidOut), money(left))); }
+  var cin = T.owed + T.toInvoice, net = cin - T.leftCrew - T.leftMat;
   function pr(a, b, cls) { return h('div', { cls: 'fpr ' + (cls || '') }, [h('span', {}, a), h('b', {}, b)]); }
-  box.appendChild(pr('Still coming in (owed + to invoice)', usd2(cin)));
-  box.appendChild(pr('Left to pay crew / subs', usd2(-T.leftCrew)));
-  box.appendChild(pr('Left to pay material', usd2(-T.leftMat)));
-  box.appendChild(pr('Net cash still to come', usd2(net), 'net' + (net < 0 ? ' neg' : '')));
-  if (T.leftRes > 0.005) box.appendChild(pr('Net if the reserve is spent too', usd2(net - T.leftRes), 'net' + (net - T.leftRes < 0 ? ' neg' : '')));
-  box.appendChild(pr('Paid out to date', usd2(T.paidOut), 'mut'));
-  c.appendChild(box);
+  var cash = [pr('Still coming in (owed + to invoice)', usd2(cin)), pr('Left to pay crew / subs', usd2(-T.leftCrew)), pr('Left to pay material', usd2(-T.leftMat)), pr('Net cash still to come', usd2(net), 'net' + (net < 0 ? ' neg' : ''))];
+  if (T.leftRes > 0.005) cash.push(pr('Net if the reserve is spent too', usd2(net - T.leftRes), 'net' + (net - T.leftRes < 0 ? ' neg' : '')));
+  g.appendChild(h('div', { cls: 'fcol' }, [panel('INVOICES AND PAYMENTS RECEIVED', '', inv), panel('REMAINING CASH FLOW', '', cash)]));
+  g.appendChild(h('div', { cls: 'fcol' }, [panel('COSTS: SUBS, CREW AND MATERIAL', '', out)]));
   return c;
 }
 function finTable(head, rows) {
@@ -524,9 +616,10 @@ function finView() {
     h('button', { cls: 'btn alt sm', on: { click: function () { FIN = null; drawMain(); } } }, 'Reload')]));
   m.appendChild(h('p', { cls: 'help', style: 'padding:0 12px' }, 'Money in (A/R) and money out (A/P) for every open Salesforce job of this client. QuickBooks and Salesforce as of ' + (FIN.asOf || 'the last morning load') + '; they load each weekday morning.'));
   if (!t) return m;
+  var mg = { e: 0, p: 0 }; FIN.jobs.forEach(function (j) { if (j.client === S.fc && j.est != null) { mg.e += j.revenue - j.budget; mg.p += j.revenue - j.paidOut - j.leftCrew - j.leftMat - j.leftRes; } });
   m.appendChild(h('div', { cls: 'tiles', style: 'padding:0 12px' }, [tile('Total revenue', usd(t.revenue), 'Received + to be received'), tile('Owed to us', usd(t.owed), 'Collected ' + usd(t.collected), t.owed > 0),
     tile('Still to invoice', usd(t.toInvoice), 'On the schedule, not sent'), tile('Left to pay crew / subs', usd(t.leftCrew), t.leftRes ? '+ ' + usd(t.leftRes) + ' unassigned reserve' : ''),
-    tile('Left to pay material', usd(t.leftMat), 'Paid out so far ' + usd(t.paidOut)), tile('Margin est / proj', pct(t.est) + ' / ' + pct(t.proj), 'Target 30% · jobs with a budget', t.proj != null && t.proj < 0.3)]));
+    tile('Left to pay material', usd(t.leftMat), 'Paid out so far ' + usd(t.paidOut)), tile('Projected margin', t.proj == null ? '-' : usd(mg.p) + ' · ' + pct(t.proj), 'Estimated ' + (t.est == null ? '-' : usd(mg.e) + ' · ' + pct(t.est)) + ' · target 30%', t.proj != null && t.proj < 0.3)]));
   var js = FIN.jobs.filter(function (j) { return j.client === S.fc; }), g = {};
   js.forEach(function (j) { (g[j.card] = g[j.card] || []).push(j); });
   var cards = Object.keys(g).map(function (k) { var a = g[k]; return { js: a, owed: a.reduce(function (s, j) { return s + j.owed; }, 0), ti: a.reduce(function (s, j) { return s + j.toInvoice; }, 0) }; });
@@ -549,8 +642,7 @@ function tabF(j) {
   var A = J.ar, out = [];
   if (!('ar' in J)) return tabFOld(j); // server older than v14
   if (A && A.jobs.length) {
-    out.push(finCard(A.jobs, A.lines));
-    if (A.checks.length) out.push(fold('fck', 'CHECKS ON THIS JOB', [finTable(['Check', 'Date', 'Total', 'Split?'], A.checks.map(function (c) { return [c.check, md(c.date) || '-', c.total == null ? '-' : usd2(c.total), c.split ? h('b', { cls: 'red' }, 'Yes, ' + c.split) : 'No']; }))], false));
+    out.push(finCard(A.jobs, A.lines, true));
     out.push(h('div', { cls: 'small' }, 'Salesforce and QuickBooks as of ' + (A.asOf || 'the last morning load') + '.'));
     out.push(fold('flp', 'LAUNCHPAD PLAN AND CHECKS', tabFOld(j), false));
     return out;
